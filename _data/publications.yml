@@ -1,80 +1,137 @@
+# GB/T 7714—2015; journal issue year, rather than News acceptance year.
+# Verified metadata and unresolved fields are documented in PUBLICATION_NOTES.md.
 main:
-    - title: "Socialized coevolution: advancing a better world through cross-task collaboration"
-      authors: <strong>Xinjie Yao</strong>, Yu Wang, Pengfei Zhu*, Wanyu Lin, Ruipu Zhao,  Zhoupeng Guo, Weihao Li, Qinghua Hu.
-      conference_short: ICML
-      conference: International Conference on Machine Learning, 2025
-      pdf: https://scholar.google.com/citations?hl=zh-CN&user=tScuhLkAAAAJ
-      code: https://github.com/yxjdarren/SC
-      image: ./assets/img/SC_ICML.png
-      
-    - title: "Socialized learning: making each other better through multi-agent collaboration"
-      authors: <strong>Xinjie Yao#</strong>, Yu Wang#, Pengfei Zhu*, Wanyu Lin, Jialu Li, Weihao Li, Qinghua Hu.
-      conference_short: ICML
-      conference: International Conference on Machine Learning, 2024
-      pdf: https://openreview.net/pdf?id=aaeJpJw5Ur
-      code: https://github.com/yxjdarren/SL
-      image: ./assets/img/SL_ICML.png
+  - id: pub-conflict
+    year: 2027
+    title: "Learning to resolve cross-view conflict for reliable multi-view classification"
+    title_zh: "学习解决跨视图冲突，实现可靠的多视图分类"
+    venue_short: PR
+    citation: "LIAO Y, HOU S, WANG H, et al. Learning to resolve cross-view conflict for reliable multi-view classification[J]. Pattern Recognition, 2027, 183: 114917."
+    doi: 10.1016/j.patcog.2026.114917
+    url: https://doi.org/10.1016/j.patcog.2026.114917
+    note: "2026 年录用；已分配 2027 年正式卷期。"
+    note_en: "Accepted in 2026; assigned to the 2027 journal volume."
 
-    - title: "Integrated heterogeneous graph attention network for incomplete multi-modal clustering"
-      authors: Yu Wang, <strong>Xinjie Yao</strong>, Pengfei Zhu*, Weihao Li, Meng Cao, and Qinghua Hu.
-      conference_short: IJCV
-      conference: International Journal of Computer Vision, 2024
-      pdf: https://link.springer.com/article/10.1007/s11263-024-02066-y
-      code: https://github.com/yxjdarren/IHGAT
-      image: ./assets/img/IJCV_IHGAT.png
+  - id: pub-corrosion
+    year: 2026
+    title: "Multi-scale corrosion degradation of aluminum alloys in marine environment studied by computational, experimental, and artificial intelligence-assisted approaches"
+    title_zh: "结合计算、实验与人工智能辅助方法研究海洋环境中铝合金的多尺度腐蚀退化"
+    venue_short: PMS
+    citation: "JI Y, LIU Z, YAO X, et al. Multi-scale corrosion degradation of aluminum alloys in marine environment studied by computational, experimental, and artificial intelligence-assisted approaches[J]. Progress in Materials Science, 2026, 162: 101740."
+    doi: 10.1016/j.pmatsci.2026.101740
+    url: https://doi.org/10.1016/j.pmatsci.2026.101740
 
-    - title: "Incomplete cross-modality class-incremental learning in visible-thermal recognition"
-      authors: <strong>Xinjie Yao</strong>, Yanxian Bi, Yu Wang*, Pengfei Zhu, Ruipu Zhao, Weihao Li, Wanyu Lin, Kai Li, Qinghua Hu.
-      conference_short: PR
-      conference: Pattern Recognition, 2026
-      pdf: https://www.sciencedirect.com/science/article/pii/S0031320326006461
-      code: https://www.sciencedirect.com/science/article/pii/S0031320326006461
-      image: ./assets/img/PR_2026.png
+  - id: pub-coatings
+    year: 2026
+    title: "Degradation grading of organic coatings via explainable vision–impedance multimodal zero-shot learning"
+    title_zh: "基于可解释视觉—阻抗多模态零样本学习的有机涂层退化分级"
+    venue_short: CS
+    citation: "WU Y, WU S, LIU W, et al. Degradation grading of organic coatings via explainable vision–impedance multimodal zero-shot learning[J]. Corrosion Science, 2026, 269: 113980."
+    doi: 10.1016/j.corsci.2026.113980
+    url: https://doi.org/10.1016/j.corsci.2026.113980
 
-    - title: "Multi-view deep subspace clustering networks"
-      authors: Pengfei Zhu, <strong>Xinjie Yao</strong>, Yu Wang*, Binyuan Hui, Dawei Du, and Qinghua Hu.
-      conference_short: TCYB
-      conference: IEEE Transactions on Cybernetics, 2024
-      pdf: https://ieeexplore.ieee.org/abstract/document/10478097
-      code: https://github.com/yxjdarren/MvDSCN
-      image: ./assets/img/TCYB_MvDSCN.png
-      
-    - title: "Latent heterogeneous graph network for incomplete multi-view learning"
-      authors: Pengfei Zhu, <strong>Xinjie Yao</strong>, Yu Wang*, Meng Cao, Binyuan Hui, Shuai Zhao, and Qinghua Hu.
-      conference_short: TMM
-      conference: IEEE Transactions on Multimedia, 2022
-      pdf: https://ieeexplore.ieee.org/document/9721669
-      code: https://github.com/yxjdarren/LHGN_TMM_2022
-      image: ./assets/img/LHGN_TMM.png
+  - id: pub-incomplete
+    year: 2026
+    title: "Incomplete cross-modality class-incremental learning in visible-thermal recognition"
+    title_zh: "可见光—热红外识别中的不完整跨模态类增量学习"
+    venue_short: PR
+    citation: "YAO X, BI Y, WANG Y, et al. Incomplete cross-modality class-incremental learning in visible-thermal recognition[J]. Pattern Recognition, 2026, 179: 113681."
+    doi: 10.1016/j.patcog.2026.113681
+    url: https://doi.org/10.1016/j.patcog.2026.113681
 
-    - title: "Visible-thermal cross-modality class-incremental learning"
-      authors: <strong>Xinjie Yao</strong>, Yingxue Wang, Yu Wang*, Pengfei Zhu*, Ruipu Zhao, Weihao Li, Shenglei Pei, Wanyu Lin.
-      conference_short: ESWA
-      conference: Expert Systems with Applications, 2025
-      pdf: https://scholar.google.com/citations?hl=zh-CN&user=tScuhLkAAAAJ
-      code: https://scholar.google.com/citations?hl=zh-CN&user=tScuhLkAAAAJ
-      image: ./assets/img/HFP_ESWA.png
+  - id: pub-droc
+    year: 2026
+    title: "Droc: open-set semi-supervised learning for robust perception in high-dimensional visual systems"
+    title_zh: "Droc：面向高维视觉系统鲁棒感知的开放集半监督学习"
+    venue_short: ICME
+    citation: "LI J, YAO X, WANG Y, et al. Droc: open-set semi-supervised learning for robust perception in high-dimensional visual systems[C]//Proceedings of the IEEE International Conference on Multimedia and Expo. [S.l.]: IEEE, 2026."
+    note: "已录用；完整出版信息待更新。"
+    note_en: "Accepted; full publication details will be updated when available."
 
-    - title: "Droc: open-set semi-supervised learning for robust perception in high-dimensional visual systems"
-      authors: Jin Li, <strong>Xinjie Yao*</strong>, Yu Wang, Pengfei Zhu.
-      conference_short: ICME
-      conference: International Conference on Multimedia and Expo, 2026
-      pdf: https://scholar.google.com/citations?user=tScuhLkAAAAJ&hl=zh-CN&oi=ao
-      code: https://scholar.google.com/citations?user=tScuhLkAAAAJ&hl=zh-CN&oi=ao
-      image: ./assets/img/ICME2026.png
+  - id: pub-graphs
+    year: 2025
+    title: "Graphs help graphs: multi-agent graph socialized learning"
+    title_zh: "图助图：多智能体图社会化学习"
+    venue_short: NeurIPS
+    citation: "LI J, WANG Y, ZHU P, et al. Graphs help graphs: multi-agent graph socialized learning[C]//Advances in Neural Information Processing Systems 38. [S.l.]: Neural Information Processing Systems Foundation, 2025: 66079-66106."
+    doi: 10.52202/085713-1985
+    url: https://doi.org/10.52202/085713-1985
 
-    - title: "Graphs help graphs: multi-agent graph socialized learning"
-      authors: Jialu Li, Yu Wang, Pengfei Zhu, Wanyu Lin, <strong>Xinjie Yao</strong>, Qinghua Hu.
-      conference_short: NeurIPS
-      conference: Advances in Neural Information Processing Systems, 2025
-      pdf: https://scholar.google.com/citations?user=tScuhLkAAAAJ&hl=zh-CN&oi=ao
-      code: https://scholar.google.com/citations?user=tScuhLkAAAAJ&hl=zh-CN&oi=ao
-      image: ./assets/img/NeurIPS_2025.png
-      
-    - title: "Zero-shot learning in industrial scenarios: new large-scale benchmark, challenges and baseline"
-      authors: Zekai Zhang, Qinghui Chen, Maomao Xiong, Shijiao Ding, Zhanzhi Su, <strong>Xinjie Yao</strong>, Yiming Sun, Cong Bai, Jinglin Zhang.
-      conference_short: AAAI
-      conference: AAAI Conference on Artificial Intelligence, 2025
-      pdf: https://ojs.aaai.org/index.php/AAAI/article/view/33124
-      code: https://ojs.aaai.org/index.php/AAAI/article/view/33124
-      image: ./assets/img/AAAI2025.png
+  - id: pub-failure
+    year: 2025
+    title: "Failure analysis and corrosion prediction of scratched coating/steel system in marine atmosphere using semantic segmentation and temporal prediction"
+    title_zh: "基于语义分割与时间预测的海洋大气中划痕涂层/钢体系失效分析与腐蚀预测"
+    venue_short: EFA
+    citation: "BAO Y, XIE G, PU P, et al. Failure analysis and corrosion prediction of scratched coating/steel system in marine atmosphere using semantic segmentation and temporal prediction[J]. Engineering Failure Analysis, 2025, 181: 109912."
+    doi: 10.1016/j.engfailanal.2025.109912
+    url: https://doi.org/10.1016/j.engfailanal.2025.109912
+
+  - id: pub-visible-thermal
+    year: 2025
+    title: "Visible-thermal cross-modality class-incremental learning"
+    title_zh: "可见光—热红外跨模态类增量学习"
+    venue_short: ESWA
+    citation: "YAO X, WANG Y, WANG Y, et al. Visible-thermal cross-modality class-incremental learning[J]. Expert Systems with Applications, 2025, 294: 128533."
+    doi: 10.1016/j.eswa.2025.128533
+    url: https://doi.org/10.1016/j.eswa.2025.128533
+
+  - id: pub-coevolution
+    year: 2025
+    title: "Socialized coevolution: advancing a better world through cross-task collaboration"
+    title_zh: "社会化共同进化：通过跨任务协作迈向更好的世界"
+    venue_short: ICML
+    citation: "YAO X, WANG Y, ZHU P, et al. Socialized coevolution: advancing a better world through cross-task collaboration[C]//Proceedings of the 42nd International Conference on Machine Learning: Vol. 267. [S.l.]: PMLR, 2025: 71780-71797."
+    url: https://proceedings.mlr.press/v267/yao25e.html
+    code: https://github.com/yxjdarren/SC
+
+  - id: pub-industrial
+    year: 2025
+    title: "Zero-shot learning in industrial scenarios: new large-scale benchmark, challenges and baseline"
+    title_zh: "工业场景中的零样本学习：全新大规模基准、挑战与基线"
+    venue_short: AAAI
+    citation: "ZHANG Z, CHEN Q, XIONG M, et al. Zero-shot learning in industrial scenarios: new large-scale benchmark, challenges and baseline[C]//Proceedings of the AAAI Conference on Artificial Intelligence: Vol. 39, No. 10. [S.l.]: AAAI Press, 2025: 10357-10366."
+    doi: 10.1609/aaai.v39i10.33124
+    url: https://ojs.aaai.org/index.php/AAAI/article/view/33124
+    note: "2024 年录用；2025 年正式发表。"
+    note_en: "Accepted in 2024; formally published in 2025."
+
+  - id: pub-socialized
+    year: 2024
+    title: "Socialized learning: making each other better through multi-agent collaboration"
+    title_zh: "社会化学习：通过多智能体协作实现彼此提升"
+    venue_short: ICML
+    citation: "YAO X, WANG Y, ZHU P, et al. Socialized learning: making each other better through multi-agent collaboration[C]//Proceedings of the 41st International Conference on Machine Learning: Vol. 235. [S.l.]: PMLR, 2024: 56927-56945."
+    url: https://proceedings.mlr.press/v235/yao24d.html
+    code: https://github.com/yxjdarren/SL
+
+  - id: pub-ihgat
+    year: 2024
+    title: "Integrated heterogeneous graph attention network for incomplete multi-modal clustering"
+    title_zh: "面向不完整多模态聚类的集成异构图注意力网络"
+    venue_short: IJCV
+    citation: "WANG Y, YAO X, ZHU P, et al. Integrated heterogeneous graph attention network for incomplete multi-modal clustering[J]. International Journal of Computer Vision, 2024, 132(9): 3847-3866."
+    doi: 10.1007/s11263-024-02066-y
+    url: https://doi.org/10.1007/s11263-024-02066-y
+    code: https://github.com/yxjdarren/IHGAT
+
+  - id: pub-mvdscn
+    year: 2024
+    title: "Multiview deep subspace clustering networks"
+    title_zh: "多视图深度子空间聚类网络"
+    venue_short: TCYB
+    citation: "ZHU P, YAO X, WANG Y, et al. Multiview deep subspace clustering networks[J]. IEEE Transactions on Cybernetics, 2024, 54(7): 4280-4293."
+    doi: 10.1109/TCYB.2024.3372309
+    url: https://doi.org/10.1109/TCYB.2024.3372309
+    code: https://github.com/yxjdarren/MvDSCN
+
+  - id: pub-lhgn
+    year: 2023
+    title: "Latent heterogeneous graph network for incomplete multi-view learning"
+    title_zh: "面向不完整多视图学习的潜在异构图网络"
+    venue_short: TMM
+    citation: "ZHU P, YAO X, WANG Y, et al. Latent heterogeneous graph network for incomplete multi-view learning[J]. IEEE Transactions on Multimedia, 2023, 25: 3033-3045."
+    doi: 10.1109/TMM.2022.3154592
+    url: https://doi.org/10.1109/TMM.2022.3154592
+    code: https://github.com/yxjdarren/LHGN_TMM_2022
+    note: "2022 年录用并在线发表；2023 年正式卷期。"
+    note_en: "Accepted and published online in 2022; assigned to the 2023 journal volume."

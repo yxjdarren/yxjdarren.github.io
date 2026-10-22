@@ -1,0 +1,109 @@
+main:
+    - title: "Socialized coevolution: advancing a better world through cross-task collaboration"
+      title_zh: "社会化共同进化：通过跨任务协作迈向更好的世界"
+      authors: <strong>Xinjie Yao</strong>, Yu Wang, Pengfei Zhu*, Wanyu Lin, Ruipu Zhao,  Zhoupeng Guo, Weihao Li, Qinghua Hu.
+      conference_short: ICML
+      conference: International Conference on Machine Learning, 2025
+      conference_zh: 国际机器学习大会, 2025
+      pdf: https://scholar.google.com/citations?hl=zh-CN&user=tScuhLkAAAAJ
+      code: https://github.com/yxjdarren/SC
+      image: ./assets/img/SC_ICML.png
+      
+    - title: "Socialized learning: making each other better through multi-agent collaboration"
+      
+      title_zh: "社会化学习：通过多智能体协作实现彼此提升"
+      authors: <strong>Xinjie Yao#</strong>, Yu Wang#, Pengfei Zhu*, Wanyu Lin, Jialu Li, Weihao Li, Qinghua Hu.
+      conference_short: ICML
+      conference: International Conference on Machine Learning, 2024
+      conference_zh: 国际机器学习大会, 2024
+      pdf: https://openreview.net/pdf?id=aaeJpJw5Ur
+      code: https://github.com/yxjdarren/SL
+      image: ./assets/img/SL_ICML.png
+
+    - title: "Integrated heterogeneous graph attention network for incomplete multi-modal clustering"
+
+      title_zh: "面向不完整多模态聚类的集成异构图注意力网络"
+      authors: Yu Wang, <strong>Xinjie Yao</strong>, Pengfei Zhu*, Weihao Li, Meng Cao, and Qinghua Hu.
+      conference_short: IJCV
+      conference: International Journal of Computer Vision, 2024
+      conference_zh: 国际计算机视觉期刊, 2024
+      pdf: https://link.springer.com/article/10.1007/s11263-024-02066-y
+      code: https://github.com/yxjdarren/IHGAT
+      image: ./assets/img/IJCV_IHGAT.png
+
+    - title: "Incomplete cross-modality class-incremental learning in visible-thermal recognition"
+
+      title_zh: "可见光—热红外识别中的不完整跨模态类增量学习"
+      authors: <strong>Xinjie Yao</strong>, Yanxian Bi, Yu Wang*, Pengfei Zhu, Ruipu Zhao, Weihao Li, Wanyu Lin, Kai Li, Qinghua Hu.
+      conference_short: PR
+      conference: Pattern Recognition, 2026
+      conference_zh: 模式识别, 2026
+      pdf: https://www.sciencedirect.com/science/article/pii/S0031320326006461
+      code: https://www.sciencedirect.com/science/article/pii/S0031320326006461
+      image: ./assets/img/PR_2026.png
+
+    - title: "Multi-view deep subspace clustering networks"
+
+      title_zh: "多视图深度子空间聚类网络"
+      authors: Pengfei Zhu, <strong>Xinjie Yao</strong>, Yu Wang*, Binyuan Hui, Dawei Du, and Qinghua Hu.
+      conference_short: TCYB
+      conference: IEEE Transactions on Cybernetics, 2024
+      conference_zh: IEEE 控制论汇刊, 2024
+      pdf: https://ieeexplore.ieee.org/abstract/document/10478097
+      code: https://github.com/yxjdarren/MvDSCN
+      image: ./assets/img/TCYB_MvDSCN.png
+      
+    - title: "Latent heterogeneous graph network for incomplete multi-view learning"
+      
+      title_zh: "面向不完整多视图学习的潜在异构图网络"
+      authors: Pengfei Zhu, <strong>Xinjie Yao</strong>, Yu Wang*, Meng Cao, Binyuan Hui, Shuai Zhao, and Qinghua Hu.
+      conference_short: TMM
+      conference: IEEE Transactions on Multimedia, 2022
+      conference_zh: IEEE 多媒体汇刊, 2022
+      pdf: https://ieeexplore.ieee.org/document/9721669
+      code: https://github.com/yxjdarren/LHGN_TMM_2022
+      image: ./assets/img/LHGN_TMM.png
+
+    - title: "Visible-thermal cross-modality class-incremental learning"
+
+      title_zh: "可见光—热红外跨模态类增量学习"
+      authors: <strong>Xinjie Yao</strong>, Yingxue Wang, Yu Wang*, Pengfei Zhu*, Ruipu Zhao, Weihao Li, Shenglei Pei, Wanyu Lin.
+      conference_short: ESWA
+      conference: Expert Systems with Applications, 2025
+      conference_zh: 专家系统及其应用, 2025
+      pdf: https://scholar.google.com/citations?hl=zh-CN&user=tScuhLkAAAAJ
+      code: https://scholar.google.com/citations?hl=zh-CN&user=tScuhLkAAAAJ
+      image: ./assets/img/HFP_ESWA.png
+
+    - title: "Droc: open-set semi-supervised learning for robust perception in high-dimensional visual systems"
+
+      title_zh: "Droc：面向高维视觉系统鲁棒感知的开放集半监督学习"
+      authors: Jin Li, <strong>Xinjie Yao*</strong>, Yu Wang, Pengfei Zhu.
+      conference_short: ICME
+      conference: International Conference on Multimedia and Expo, 2026
+      conference_zh: IEEE 国际多媒体与博览会, 2026
+      pdf: https://scholar.google.com/citations?user=tScuhLkAAAAJ&hl=zh-CN&oi=ao
+      code: https://scholar.google.com/citations?user=tScuhLkAAAAJ&hl=zh-CN&oi=ao
+      image: ./assets/img/ICME2026.png
+
+    - title: "Graphs help graphs: multi-agent graph socialized learning"
+
+      title_zh: "图助图：多智能体图社会化学习"
+      authors: Jialu Li, Yu Wang, Pengfei Zhu, Wanyu Lin, <strong>Xinjie Yao</strong>, Qinghua Hu.
+      conference_short: NeurIPS
+      conference: Advances in Neural Information Processing Systems, 2025
+      conference_zh: 神经信息处理系统大会, 2025
+      pdf: https://scholar.google.com/citations?user=tScuhLkAAAAJ&hl=zh-CN&oi=ao
+      code: https://scholar.google.com/citations?user=tScuhLkAAAAJ&hl=zh-CN&oi=ao
+      image: ./assets/img/NeurIPS_2025.png
+      
+    - title: "Zero-shot learning in industrial scenarios: new large-scale benchmark, challenges and baseline"
+      
+      title_zh: "工业场景中的零样本学习：全新大规模基准、挑战与基线"
+      authors: Zekai Zhang, Qinghui Chen, Maomao Xiong, Shijiao Ding, Zhanzhi Su, <strong>Xinjie Yao</strong>, Yiming Sun, Cong Bai, Jinglin Zhang.
+      conference_short: AAAI
+      conference: AAAI Conference on Artificial Intelligence, 2025
+      conference_zh: AAAI 人工智能大会, 2025
+      pdf: https://ojs.aaai.org/index.php/AAAI/article/view/33124
+      code: https://ojs.aaai.org/index.php/AAAI/article/view/33124
+      image: ./assets/img/AAAI2025.png

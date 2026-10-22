@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
+<html lang="zh-CN" data-language="zh">
   <head>
     <title>{{ site.title }} | {{site.affiliation}}</title>
 
     <meta charset="UTF-8">
+    <script>try { var savedLanguage = localStorage.getItem('academic-language'); if (savedLanguage === 'en' || savedLanguage === 'zh') { document.documentElement.dataset.language = savedLanguage; document.documentElement.lang = savedLanguage === 'zh' ? 'zh-CN' : 'en'; } } catch (error) { /* Default Chinese when storage is unavailable. */ }</script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ site.description }}">
@@ -14,9 +15,8 @@
     <link rel="canonical" href="{{ site.canonical }}"/>
     {% endif %}
 
-    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png" />
-    <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png" />
-    <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
+    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark | default: './assets/img/favicon-dark.png' }}" type="image/png" />
+    <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon | default: './assets/img/favicon.png' }}" type="image/png" />
 
     <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin=anonymous>
     <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css integrity="sha256-+N4/V/SbAFiW1MPBCXnfnP9QSN3+Keu+NlB+0ev/YKQ=" crossorigin=anonymous>
@@ -184,15 +184,18 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="{{ '/assets/css/academic-sections.css' | relative_url }}">
 
   </head>
   <body>
-    <nav class="top-nav" id="topNav">
+    <a class="skip-link" href="#main-content"><span data-lang="zh" lang="zh-CN">跳转到正文</span><span data-lang="en" lang="en">Skip to content</span></a>
+    <nav class="top-nav" id="topNav" aria-label="主导航" data-aria-label-zh="主导航" data-aria-label-en="Main navigation">
       <div class="nav-inner">
         <div class="nav-top-row">
-          <a href="#about" class="nav-brand">{{ site.title }}</a>
+          <a href="#about" class="nav-brand"><span data-lang="zh" lang="zh-CN">姚鑫杰</span><span data-lang="en" lang="en">{{ site.title }}</span></a>
 
-          <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+          <button id="languageToggle" class="language-toggle" type="button" aria-label="Switch to English" aria-pressed="false">English</button>
+          <button class="nav-toggle" id="navToggle" aria-label="切换导航菜单" data-aria-label-zh="切换导航菜单" data-aria-label-en="Toggle navigation" aria-controls="navMenu" aria-expanded="false" type="button">
             <span class="bar"></span>
             <span class="bar"></span>
             <span class="bar"></span>
@@ -200,13 +203,17 @@
         </div>
 
         <div class="nav-menu" id="navMenu">
-          <a href="#about">About</a>
-          <a href="#research">Research</a>
-          <a href="#publications">Publications</a>
-          <a href="#news">News</a>
-          <a href="#honors">Honors</a>
-          <a href="#services">Services</a>
-          <a href="#students">Students</a>
+          <a href="#about"><span data-lang="zh" lang="zh-CN">个人简介</span><span data-lang="en" lang="en">About</span></a>
+          <a href="#research"><span data-lang="zh" lang="zh-CN">研究方向</span><span data-lang="en" lang="en">Researches</span></a>
+          <a href="#news"><span data-lang="zh" lang="zh-CN">最新动态</span><span data-lang="en" lang="en">News</span></a>
+          <a href="#publications"><span data-lang="zh" lang="zh-CN">学术论文</span><span data-lang="en" lang="en">Publications</span></a>
+          <a href="#patent"><span data-lang="zh" lang="zh-CN">授权专利</span><span data-lang="en" lang="en">Patent</span></a>
+          <a href="#projects"><span data-lang="zh" lang="zh-CN">科研项目</span><span data-lang="en" lang="en">Projects</span></a>
+          <a href="#students"><span data-lang="zh" lang="zh-CN">团队学生</span><span data-lang="en" lang="en">Students</span></a>
+          <a href="#software-copyrights"><span data-lang="zh" lang="zh-CN">软件著作权</span><span data-lang="en" lang="en">Software Copyrights</span></a>
+          <a href="#potential-students"><span data-lang="zh" lang="zh-CN">招生说明</span><span data-lang="en" lang="en">To Potential Students</span></a>
+          <a href="#honors"><span data-lang="zh" lang="zh-CN">荣誉奖励</span><span data-lang="en" lang="en">Honors</span></a>
+          <a href="#services"><span data-lang="zh" lang="zh-CN">学术服务</span><span data-lang="en" lang="en">Services</span></a>
         </div>
       </div>
     </nav>
@@ -215,21 +222,21 @@
       <header>
         
         {% if site.avatar %}
-        <a class="image avatar"><img src="{{ site.avatar }}" alt="avatar" /></a>
+        <a class="image avatar"><img src="{{ site.avatar }}" alt="姚鑫杰的照片" data-alt-zh="姚鑫杰的照片" data-alt-en="Portrait of Xinjie Yao" /></a>
         {% endif %}
 
-        <h1>{{ site.title }}</h1>
+        <h1><span data-lang="zh" lang="zh-CN">姚鑫杰</span><span data-lang="en" lang="en">{{ site.title }}</span></h1>
 
         {% if site.position %}
-        <position style="font-size:1.10rem;">{{ site.position }}</position>
+        <position style="font-size:1.10rem;"><span data-lang="zh" lang="zh-CN">副教授</span><span data-lang="en" lang="en">{{ site.position }}</span></position>
         <br>
         {% endif %}
         {% if site.affiliation %}
-        <a href="{{ site.affiliation_link }}" rel="noopener"><autocolor>{{ site.affiliation }}</autocolor></a>
+        <a href="{{ site.affiliation_link | default: 'https://www.kmust.edu.cn/' }}" rel="noopener"><autocolor><span data-lang="zh" lang="zh-CN">昆明理工大学<br>信息工程与自动化学院</span><span data-lang="en" lang="en">{{ site.affiliation }}</span></autocolor></a>
         <br>
         {% endif %}
         {% if site.email %}
-        <email>{{ site.email }}</email>
+        <a href="mailto:{{ site.email }}"><email>{{ site.email }}</email></a>
         {% endif %}
         
         <!-- <br>
@@ -244,7 +251,7 @@
         <br>
         <div class="social-icons">
         {% if site.google_scholar %}
-        <a style="margin: 0 5px 0 0" href="{{ site.google_scholar }}">
+        <a style="margin: 0 5px 0 0" href="{{ site.google_scholar }}" aria-label="谷歌学术" data-aria-label-zh="谷歌学术" data-aria-label-en="Google Scholar" title="谷歌学术" data-title-zh="谷歌学术" data-title-en="Google Scholar">
           <i class="ai ai-google-scholar" style="font-size:1.2rem"></i>
         </a>  
         {% endif %}
@@ -256,7 +263,7 @@
         {% endif %}
 
         {% if site.github_link %}
-        <a style="margin: 0 5px 0 0" href="{{ site.github_link }}">
+        <a style="margin: 0 5px 0 0" href="{{ site.github_link }}" aria-label="GitHub" title="GitHub">
           <i class="fab fa-github"></i>
         </a>
         {% endif %}
@@ -276,7 +283,7 @@
         <br>
 
       </header>
-      <section>
+      <section id="main-content" aria-label="学术主页" data-aria-label-zh="学术主页" data-aria-label-en="Academic profile">
 
       {{ content }}
 
@@ -293,6 +300,7 @@
     </div>
 
     <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
+    <script src="{{ "/assets/js/language-switcher.js" | relative_url }}"></script>
 
     <script>
       const topNav = document.getElementById('topNav');
@@ -302,14 +310,24 @@
 
       if (navToggle) {
         navToggle.addEventListener('click', () => {
-          navMenu.classList.toggle('open');
+          const isOpen = navMenu.classList.toggle('open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
         });
       }
 
       navLinks.forEach(link => {
         link.addEventListener('click', () => {
           navMenu.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
         });
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && navMenu.classList.contains('open')) {
+          navMenu.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+          navToggle.focus();
+        }
       });
 
       function updateNavShadow() {
@@ -326,11 +344,15 @@
       const sections = [
         'about',
         'research',
-        'publications',
         'news',
+        'publications',
+        'patent',
+        'projects',
+        'students',
+        'software-copyrights',
+        'potential-students',
         'honors',
-        'services',
-        'students'
+        'services'
       ]
       .map(id => document.getElementById(id))
       .filter(Boolean);
@@ -340,7 +362,7 @@
         const offset = 120;
 
         sections.forEach(section => {
-          const top = section.offsetTop;
+          const top = section.getBoundingClientRect().top + window.scrollY;
           if (window.scrollY + offset >= top) {
             currentId = section.id;
           }
@@ -348,15 +370,19 @@
 
         navLinks.forEach(link => {
           link.classList.remove('active');
+          link.removeAttribute('aria-current');
           const href = link.getAttribute('href');
           if (href === '#' + currentId) {
             link.classList.add('active');
+            link.setAttribute('aria-current', 'location');
           }
         });
       }
 
       setActiveNav();
       window.addEventListener('scroll', setActiveNav);
+      window.addEventListener('resize', setActiveNav);
+      document.addEventListener('languagechange', setActiveNav);
     </script>
 
     {% if site.google_analytics %}

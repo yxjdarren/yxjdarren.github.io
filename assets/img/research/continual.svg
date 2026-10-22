@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320" role="img" aria-labelledby="title desc">
+<title id="title">Continual learning</title><desc id="desc">Three successive tasks expand a model's knowledge while memory preserves earlier learning.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="#31786e"/></marker></defs>
+<rect width="640" height="320" fill="#edf7f4"/><path d="M40 205H600" stroke="#b5d5ce" stroke-width="2"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#245e56" font-size="17">
+<g fill="#fff" stroke="#a5cbc2" stroke-width="2"><rect x="42" y="62" width="145" height="130" rx="14"/><rect x="247" y="62" width="145" height="130" rx="14"/><rect x="452" y="62" width="145" height="130" rx="14"/></g>
+<text x="114" y="94">TASK 1</text><text x="319" y="94">TASK 2</text><text x="524" y="94">TASK 3</text>
+<g fill="#38877a"><rect x="79" y="151" width="24" height="20" rx="3"/><rect x="109" y="132" width="24" height="39" rx="3"/><rect x="139" y="115" width="24" height="56" rx="3"/></g>
+<g fill="#38877a"><rect x="283" y="151" width="24" height="20" rx="3"/><rect x="313" y="132" width="24" height="39" rx="3"/><rect x="343" y="115" width="24" height="56" rx="3"/></g>
+<g fill="#38877a"><rect x="488" y="151" width="24" height="20" rx="3"/><rect x="518" y="132" width="24" height="39" rx="3"/><rect x="548" y="115" width="24" height="56" rx="3"/></g>
+<g fill="none" stroke="#31786e" stroke-width="2" marker-end="url(#arrow)"><path d="M194 127H236"/><path d="M399 127H441"/><path d="M115 198V241H313"/><path d="M320 198V241H518"/></g>
+<rect x="226" y="252" width="188" height="38" rx="19" fill="#d1e9e1"/><text x="320" y="277" font-size="15" letter-spacing="1">RETAIN + ADAPT</text>
+<text x="114" y="38" font-size="13">PAST</text><text x="319" y="38" font-size="13">PRESENT</text><text x="524" y="38" font-size="13">FUTURE</text></g></svg>

@@ -1,225 +1,575 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="zh-CN" data-language="zh">
   <head>
-    <title>Your Name | Your Affiliation</title>
+    <title>Xinjie Yao | Faculty of Information Engineering and Automation, Kunming University of Science and Technology</title>
 
     <meta charset="UTF-8">
+    <script>try { var savedLanguage = localStorage.getItem('academic-language'); if (savedLanguage === 'en' || savedLanguage === 'zh') { document.documentElement.dataset.language = savedLanguage; document.documentElement.lang = savedLanguage === 'zh' ? 'zh-CN' : 'en'; } } catch (error) { /* Default Chinese when storage is unavailable. */ }</script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="The Minimal Light is a simple and elegant jekyll theme for academic personal homepage.">
-    
-    <meta name="keywords" content="minimal light">
-    
-    
-    <link rel="canonical" href="https://minimal-light-theme.yliu.me/"/>
-    
+    <meta name="description" content="The site is the academic personal homepage of Xinjie Yao.">
+
+    <meta name="keywords" content="Multimodal Learning; Continual Learning; Multi-Agent Learning; AI for Science; Xinjie Yao; 姚鑫杰">
+
+
 
     <link rel="icon" media="(prefers-color-scheme:dark)" href="./assets/img/favicon-dark.png" type="image/png" />
     <link rel="icon" media="(prefers-color-scheme:light)" href="./assets/img/favicon.png" type="image/png" />
-    <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
 
     <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin=anonymous>
     <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css integrity="sha256-+N4/V/SbAFiW1MPBCXnfnP9QSN3+Keu+NlB+0ev/YKQ=" crossorigin=anonymous>
 
-    
+
+    <link rel="stylesheet" href="./assets/css/font.css">
+
+
     <link rel="stylesheet" href="./assets/css/style.css">
     <link rel="stylesheet" href="./assets/css/publications.css">
-    
+
+
+    <style>
+      :root {
+        --nav-bg: rgba(255, 255, 255, 0.88);
+        --nav-border: rgba(0, 0, 0, 0.08);
+        --nav-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        --nav-text: #222;
+        --nav-muted: #666;
+        --nav-accent: #2563eb;
+        --nav-accent-bg: rgba(37, 99, 235, 0.10);
+      }
+
+      .top-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        background: var(--nav-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--nav-border);
+        transition: box-shadow 0.25s ease, background 0.25s ease;
+      }
+
+      .top-nav.scrolled {
+        box-shadow: var(--nav-shadow);
+        background: rgba(255, 255, 255, 0.96);
+      }
+
+      .nav-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .nav-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .nav-brand {
+        text-decoration: none;
+        color: var(--nav-text);
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: 0.2px;
+      }
+
+      .nav-brand:hover {
+        color: var(--nav-accent);
+      }
+
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .nav-menu a {
+        text-decoration: none;
+        color: var(--nav-muted);
+        font-weight: 600;
+        font-size: 0.95rem;
+        padding: 8px 14px;
+        border-radius: 999px;
+        transition: all 0.2s ease;
+      }
+
+      .nav-menu a:hover {
+        color: var(--nav-accent);
+        background: var(--nav-accent-bg);
+      }
+
+      .nav-menu a.active {
+        color: var(--nav-accent);
+        background: var(--nav-accent-bg);
+      }
+
+      .nav-toggle {
+        display: none;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        padding: 6px 8px;
+        border-radius: 8px;
+      }
+
+      .nav-toggle .bar {
+        display: block;
+        width: 22px;
+        height: 2px;
+        margin: 5px 0;
+        background: #333;
+        transition: 0.25s ease;
+      }
+
+      body {
+        padding-top: 76px;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      h1[id], h2[id], h3[id], section[id], div[id] {
+        scroll-margin-top: 95px;
+      }
+
+      @media (max-width: 900px) {
+        .nav-inner {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 12px 16px;
+        }
+
+        .nav-top-row {
+          width: 100%;
+        }
+
+        .nav-toggle {
+          display: inline-block;
+        }
+
+        .nav-menu {
+          width: 100%;
+          display: none;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4px;
+          padding-top: 8px;
+        }
+
+        .nav-menu.open {
+          display: flex;
+        }
+
+        .nav-menu a {
+          width: 100%;
+          border-radius: 10px;
+          padding: 10px 12px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="./assets/css/academic-sections.css">
 
   </head>
   <body>
+    <a class="skip-link" href="#main-content"><span data-lang="zh" lang="zh-CN">跳转到正文</span><span data-lang="en" lang="en">Skip to content</span></a>
+    <nav class="top-nav" id="topNav" aria-label="主导航" data-aria-label-zh="主导航" data-aria-label-en="Main navigation">
+      <div class="nav-inner">
+        <div class="nav-top-row">
+          <a href="#about" class="nav-brand"><span data-lang="zh" lang="zh-CN">姚鑫杰</span><span data-lang="en" lang="en">Xinjie Yao</span></a>
+
+          <button id="languageToggle" class="language-toggle" type="button" aria-label="Switch to English" aria-pressed="false">English</button>
+          <button class="nav-toggle" id="navToggle" aria-label="切换导航菜单" data-aria-label-zh="切换导航菜单" data-aria-label-en="Toggle navigation" aria-controls="navMenu" aria-expanded="false" type="button">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+        </div>
+
+        <div class="nav-menu" id="navMenu">
+          <a href="#about"><span data-lang="zh" lang="zh-CN">个人简介</span><span data-lang="en" lang="en">About</span></a>
+          <a href="#research"><span data-lang="zh" lang="zh-CN">研究方向</span><span data-lang="en" lang="en">Researches</span></a>
+          <a href="#news"><span data-lang="zh" lang="zh-CN">最新动态</span><span data-lang="en" lang="en">News</span></a>
+          <a href="#publications"><span data-lang="zh" lang="zh-CN">学术论文</span><span data-lang="en" lang="en">Publications</span></a>
+          <a href="#patent"><span data-lang="zh" lang="zh-CN">授权专利</span><span data-lang="en" lang="en">Patent</span></a>
+          <a href="#projects"><span data-lang="zh" lang="zh-CN">科研项目</span><span data-lang="en" lang="en">Projects</span></a>
+          <a href="#students"><span data-lang="zh" lang="zh-CN">团队学生</span><span data-lang="en" lang="en">Students</span></a>
+          <a href="#software-copyrights"><span data-lang="zh" lang="zh-CN">软件著作权</span><span data-lang="en" lang="en">Software Copyrights</span></a>
+          <a href="#potential-students"><span data-lang="zh" lang="zh-CN">招生说明</span><span data-lang="en" lang="en">To Potential Students</span></a>
+          <a href="#honors"><span data-lang="zh" lang="zh-CN">荣誉奖励</span><span data-lang="en" lang="en">Honors</span></a>
+          <a href="#services"><span data-lang="zh" lang="zh-CN">学术服务</span><span data-lang="en" lang="en">Services</span></a>
+        </div>
+      </div>
+    </nav>
+
     <div class="wrapper">
       <header>
-        
-        
-        <a class="image avatar"><img src="./assets/img/avatar.png" alt="avatar" /></a>
-        
 
-        <h1>Your Name</h1>
 
-        
-        <position style="font-size:1.10rem;">Ph.D. Student</position>
-        <br>
-        
-        
-        <a href="" rel="noopener"><autocolor>Your Affiliation</autocolor></a>
-        <br>
-        
-        
-        <email>yourname (at) example.edu</email>
-        
+        <a class="image avatar"><img src="./assets/img/yxj.jpg" alt="姚鑫杰的照片" data-alt-zh="姚鑫杰的照片" data-alt-en="Portrait of Xinjie Yao" /></a>
 
+
+        <h1><span data-lang="zh" lang="zh-CN">姚鑫杰</span><span data-lang="en" lang="en">Xinjie Yao</span></h1>
+
+
+        <position style="font-size:1.10rem;"><span data-lang="zh" lang="zh-CN">副教授</span><span data-lang="en" lang="en">Associate Professor</span></position>
         <br>
+
+
+        <a href="https://www.kmust.edu.cn/" rel="noopener"><autocolor><span data-lang="zh" lang="zh-CN">昆明理工大学<br>信息工程与自动化学院</span><span data-lang="en" lang="en">Faculty of Information Engineering and Automation, Kunming University of Science and Technology</span></autocolor></a>
+        <br>
+
+
+        <a href="mailto:yaoxinjie@kust.edu.cn"><email>yaoxinjie@kust.edu.cn</email></a>
+
+
+        <!-- <br>
+        <div class='image' >
+        <img height="40" img="" src="./assets/img/VISDRONE-LOGO.png">
+        </div>
+        <be>
+        <div class='image' >
+        <img height="80" img="" src="./assets/img/LMDM-logo.png">
+        </div> -->
+
         <br>
         <div class="social-icons">
-        
-        <a style="margin: 0 5px 0 0" href="https://scholar.google.com/">
+
+        <a style="margin: 0 5px 0 0" href="https://scholar.google.com/citations?user=tScuhLkAAAAJ&hl=zh-CN&oi=ao" aria-label="谷歌学术" data-aria-label-zh="谷歌学术" data-aria-label-en="Google Scholar" title="谷歌学术" data-title-zh="谷歌学术" data-title-en="Google Scholar">
           <i class="ai ai-google-scholar" style="font-size:1.2rem"></i>
-        </a>  
-        
-
-        
-        <a style="margin: 0 5px 0 0" href="assets/files/curriculum_vitae.pdf">
-          <i class="ai ai-cv" style="font-size:1.3rem;"></i>
         </a>
-        
 
-        
-        <a style="margin: 0 5px 0 0" href="https://github.com/">
+
+
+
+
+        <a style="margin: 0 5px 0 0" href="https://github.com/yxjdarren" aria-label="GitHub" title="GitHub">
           <i class="fab fa-github"></i>
         </a>
-        
 
-        
-        <a style="margin: 0 5px 0 0" href="https://www.linkedin.com/">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        
 
-        
-        <a style="margin: 0 0 0 0" href="https://twitter.com/">
-          <i class="fab fa-twitter"></i>
-        </a>
-        
+
+
+
         </div>
         <br>
 
       </header>
-      <section>
+      <section id="main-content" aria-label="学术主页" data-aria-label-zh="学术主页" data-aria-label-en="Academic profile">
 
-      <h2 id="about-me">About Me</h2>
-
-<p>I am a Ph.D. student at …</p>
-
-<h2 id="research-interests">Research Interests</h2>
-
+      <h2 id="about"><span data-lang="zh" lang="zh-CN">个人简介</span><span data-lang="en" lang="en">About Me</span></h2>
+<p><span data-lang="zh" lang="zh-CN">姚鑫杰，昆明理工大学信息工程与自动化学院副教授，云南省人工智能重点实验室成员，所在团队由余正涛教授带领。2025 年获天津大学智能与计算学部博士学位，师从朱鹏飞教授、王煜教授和胡清华教授。</span><span data-lang="en" lang="en">Xinjie Yao (姚鑫杰) is an Associate Professor with the Faculty of Information Engineering and Automation at Kunming University of Science and Technology (KUST), and a member of the Yunnan Key Laboratory of Artificial Intelligence, led by Prof. Zhengtao Yu (余正涛). He received his Ph.D. in 2025 from the College of Intelligence and Computing, Tianjin University (TJU), under the supervision of Prof. Pengfei Zhu (朱鹏飞), Prof. Yu Wang (王煜), and Prof. Qinghua Hu (胡清华).</span></p>
+<p><span data-lang="zh" lang="zh-CN">已发表学术论文 20 余篇，包括 ICML、NeurIPS、AAAI、IJCV、IEEE TMM、IEEE TCYB、PR 等重要会议与期刊。研究聚焦端到端自动化科研系统（AI4R）、人工智能驱动的科学研究（AI4S）与智能无人系统，重点探索人工智能驱动的腐蚀分析与预测、面向材料科学的多模态数据融合，以及适用于真实场景、尤其是低空环境的可扩展与可靠智能无人系统。</span><span data-lang="en" lang="en">His research has resulted in over 20 publications, including multiple papers in premier venues such as ICML, NeurIPS, AAAI, IJCV, IEEE TMM, IEEE TCYB, and PR. His work lies at the intersection of end-to-end automated research systems (AI4R), AI for science (AI4S), and intelligent unmanned systems. In particular, he focuses on AI-driven corrosion analysis and prediction, as well as multimodal data fusion for materials science, while advancing scalable and reliable intelligent unmanned systems for real-world deployment, especially in low-altitude environments.</span></p><h2 id="education"><span data-lang="zh" lang="zh-CN">教育经历</span><span data-lang="en" lang="en">Education</span></h2>
 <ul>
-  <li><strong>Computer Vision:</strong> image recognition, image generation, video captioning</li>
-  <li><strong>Machine Learning:</strong> meta-learning, incremental learning, transfer learning</li>
-</ul>
-
-<h2 id="news">News</h2>
-
-<ul>
-  <li><strong>[Feb. 2020]</strong> Our paper about incremental learning is accepted to CVPR 2020.</li>
-  <li><strong>[Feb. 2020]</strong> We will host the ACM Multimedia Asia 2020 conference in Singapore!</li>
-  <li><strong>[Sept. 2019]</strong> Our paper about few-shot learning is accepted to NeurIPS 2019.</li>
-  <li><strong>[Mar. 2019]</strong> Our paper about few-shot learning is accepted to CVPR 2019.</li>
-</ul>
-
-<h2 id="publications" style="margin: 2px 0px -15px;">Publications</h2>
-
-<div class="publications">
-<ol class="bibliography">
-
-
-
-<li>
-<div class="pub-row">
-  <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
-    <img src="./assets/img/teaser_example_2.png" class="teaser img-fluid z-depth-1" style="width=100;height=40%" />
-            <abbr class="badge">MICCAI</abbr>
-  </div>
-  <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
-      <div class="title"><a href="https://arxiv.org/pdf/2306.00988.pdf">Continual Learning for Abdominal Multi-Organ and Tumor Segmentation</a></div>
-      <div class="author">Yixiao Zhang, Xinyi Li, Huimiao Chen, Alan Yuille, <strong>Yaoyao Liu*</strong>, Zongwei Zhou* (*Corresponding authors)</div>
-      <div class="periodical"><em>International Conference on Medical Image Computing and Computer-Assisted Intervention <strong>(MICCAI)</strong>, 2023.</em>
-      </div>
-    <div class="links">
-       
-      <a href="https://arxiv.org/pdf/2306.00988.pdf" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">PDF</a>
-      
-       
-      <a href="https://github.com/MrGiovanni/ContinualLearning" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Code</a>
-      
-      
-       
-      <a href="https://bib.yliu.me/MICCAI23.txt" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">BibTex</a>
-      
-       
-      <strong> <i style="color:#e74d3c">Early Accept</i></strong>
-      
-      
-    </div>
-  </div>
+<li><span data-lang="zh" lang="zh-CN">2021年9月—2025年11月，天津大学智能与计算学部</span><span data-lang="en" lang="en">Sept. 2021 – Nov. 2025, College of Intelligence and Computing, Tianjin University</span></li>
+<li><span data-lang="zh" lang="zh-CN">2018年9月—2021年6月，中国石油大学（华东）计算机科学与技术学院</span><span data-lang="en" lang="en">Sept. 2018 – Jun. 2021, College of Computer Science and Technology, China University of Petroleum (East China)</span></li>
+<li><span data-lang="zh" lang="zh-CN">2014年9月—2018年6月，华北电力大学计算机系</span><span data-lang="en" lang="en">Sept. 2014 – Jun. 2018, Department of Computer, North China Electric Power University</span></li>
+</ul><h2 id="research"><span data-lang="zh" lang="zh-CN">研究方向</span><span data-lang="en" lang="en">Researches</span></h2>
+<div data-lang="zh" lang="zh-CN">
+<p>围绕“如何让智能系统在复杂、动态与协作环境中持续学习并解决真实科学问题”，团队重点探索以下四个方向，贯通基础方法研究与实际应用。</p>
 </div>
-</li>
-
-<br />
-
-
-
-<li>
-<div class="pub-row">
-  <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
-    <img src="./assets/img/teaser_example.png" class="teaser img-fluid z-depth-1" style="width=100;height=40%" />
-            <abbr class="badge">CVPR</abbr>
-  </div>
-  <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
-      <div class="title"><a href="https://arxiv.org/pdf/2002.10211.pdf">Mnemonics Training: Multi-Class Incremental Learning without Forgetting</a></div>
-      <div class="author"><strong>Yaoyao Liu</strong>, Yuting Su, An-An Liu, Bernt Schiele, Qianru Sun</div>
-      <div class="periodical"><em>IEEE/CVF Conference on Computer Vision and Pattern Recognition <strong>(CVPR)</strong>, 2020.</em>
-      </div>
-    <div class="links">
-       
-      <a href="https://arxiv.org/pdf/2002.10211.pdf" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">PDF</a>
-      
-       
-      <a href="https://github.com/yaoyao-liu/class-incremental-learning/tree/main/mnemonics-training" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Code</a>
-      
-       
-      <a href="https://class-il.mpi-inf.mpg.de/mnemonics/" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Project Page</a>
-      
-       
-      <a href="https://class-il.mpi-inf.mpg.de/mnemonics/" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">BibTex</a>
-      
-       
-      <strong> <i style="color:#e74d3c">Oral Presentation</i></strong>
-      
-      
-    </div>
-  </div>
+<div data-lang="en" lang="en">
+<p>Our research asks how intelligent systems can learn continuously in complex, dynamic and collaborative environments and help solve real scientific problems. We connect foundational methods with practical applications across four directions.</p>
 </div>
-</li>
-
-<br />
-
-
-
+<div class="research-grid" data-lang="zh" lang="zh-CN">
+  <article class="research-card">
+    <figure><img src="./assets/img/research/multimodal-zh.svg" width="640" height="320" loading="lazy" alt="图像、文本与传感信号通过跨模态对齐与融合，形成统一表征并支持可靠决策的示意图"><figcaption>异构信息 → 对齐融合 → 可靠认知</figcaption></figure>
+    <div class="research-copy"><span class="research-label">01 / 多模态学习</span><h3>多模态学习</h3><p>研究图像、文本、热红外与传感信号等异构信息的统一表征、跨模态对齐与可信融合，重点关注模态缺失、跨视图冲突和不完备数据条件下的鲁棒学习。</p><p class="research-keywords">多视图学习 · 不完整多模态学习 · 可信融合</p><a href="#pub-ihgat">代表工作：IJCV 2024 ↗</a></div>
+  </article>
+  <article class="research-card">
+    <figure><img src="./assets/img/research/continual-zh.svg" width="640" height="320" loading="lazy" alt="模型依次学习新任务，通过知识记忆与迁移保持旧知识并扩展能力的示意图"><figcaption>保留旧知 → 学习新知 → 持续进化</figcaption></figure>
+    <div class="research-copy"><span class="research-label">02 / 持续学习</span><h3>持续学习</h3><p>面向数据、类别与环境不断变化的开放世界，研究新旧知识的协调更新与迁移，缓解灾难性遗忘，探索可见光—热红外等跨模态场景下的类增量学习。</p><p class="research-keywords">类增量学习 · 抗遗忘 · 跨模态知识迁移</p><a href="#pub-incomplete">代表工作：PR 2026 ↗</a></div>
+  </article>
+  <article class="research-card">
+    <figure><img src="./assets/img/research/multi-agent-zh.svg" width="640" height="320" loading="lazy" alt="多个具有不同任务和知识的智能体通过双向交流与协作共同提升能力的示意图"><figcaption>个体学习 ↔ 知识交互 ↔ 群体共进</figcaption></figure>
+    <div class="research-copy"><span class="research-label">03 / 多智能体学习</span><h3>多智能体学习</h3><p>探索智能体之间的知识共享、协作学习与社会化共同进化机制，使不同任务、模型与数据资源下的个体通过互助获得提升，推动从单体优化走向群体智能。</p><p class="research-keywords">社会化学习 · 跨任务协作 · 共同进化</p><a href="#pub-coevolution">代表工作：ICML 2025 ↗</a></div>
+  </article>
+  <article class="research-card">
+    <figure><img src="./assets/img/research/ai-science-zh.svg" width="640" height="320" loading="lazy" alt="实验观测、人工智能建模与预测验证构成反馈闭环，用于材料腐蚀分析与性能预测的示意图"><figcaption>科学数据 → 智能建模 → 预测与验证</figcaption></figure>
+    <div class="research-copy"><span class="research-label">04 / 人工智能驱动的科学研究</span><h3>人工智能驱动的科学研究</h3><p>将机器学习与科学机理、实验观测相结合，聚焦材料腐蚀分析、退化评估与性能预测；融合视觉、电化学与环境信息，探索可解释、可验证的数据驱动科学研究方法。</p><p class="research-keywords">材料智能 · 腐蚀预测 · 可解释科学建模</p><a href="#pub-corrosion">代表工作：PMS 2026 ↗</a></div>
+  </article>
+</div>
+<div class="research-grid" data-lang="en" lang="en">
+  <article class="research-card"><figure><img src="./assets/img/research/multimodal.svg" width="640" height="320" loading="lazy" alt="Diagram: images, text and sensor signals are aligned and fused for reliable decisions"><figcaption>Heterogeneous signals → aligned fusion → reliable perception</figcaption></figure><div class="research-copy"><span class="research-label">01 / Multimodal Learning</span><h3>Multimodal Learning</h3><p>We study unified representations, cross-modal alignment and reliable fusion across images, text, thermal imagery and sensor signals, focusing on robust learning with missing modalities, conflicting views and incomplete data.</p><p class="research-keywords">Multi-view learning · Incomplete multimodal learning · Reliable fusion</p><a href="#pub-ihgat">Selected work: IJCV 2024 ↗</a></div></article>
+  <article class="research-card"><figure><img src="./assets/img/research/continual.svg" width="640" height="320" loading="lazy" alt="Diagram: a model learns successive tasks while retaining and transferring earlier knowledge"><figcaption>Retain prior knowledge → learn new tasks → continue adapting</figcaption></figure><div class="research-copy"><span class="research-label">02 / Continual Learning</span><h3>Continual Learning</h3><p>For open environments where data, classes and conditions evolve, we study how to update and transfer knowledge while mitigating catastrophic forgetting, including class-incremental learning across visible and thermal modalities.</p><p class="research-keywords">Class-incremental learning · Forgetting mitigation · Cross-modal transfer</p><a href="#pub-incomplete">Selected work: PR 2026 ↗</a></div></article>
+  <article class="research-card"><figure><img src="./assets/img/research/multi-agent.svg" width="640" height="320" loading="lazy" alt="Diagram: agents with distinct tasks and knowledge collaborate and improve together"><figcaption>Individual learning ↔ knowledge exchange ↔ collective progress</figcaption></figure><div class="research-copy"><span class="research-label">03 / Multi-Agent Learning</span><h3>Multi-Agent Learning</h3><p>We explore knowledge sharing, collaborative learning and socialized co-evolution among agents, enabling models with different tasks and data to improve through mutual assistance and collective intelligence.</p><p class="research-keywords">Socialized learning · Cross-task collaboration · Co-evolution</p><a href="#pub-coevolution">Selected work: ICML 2025 ↗</a></div></article>
+  <article class="research-card"><figure><img src="./assets/img/research/ai-science.svg" width="640" height="320" loading="lazy" alt="Diagram: experiments, AI models and validation form a feedback loop for materials science"><figcaption>Scientific data → intelligent models → prediction and validation</figcaption></figure><div class="research-copy"><span class="research-label">04 / AI for Science</span><h3>AI for Science</h3><p>We combine machine learning with scientific mechanisms and experimental evidence to study materials corrosion, degradation assessment and performance prediction, integrating visual, electrochemical and environmental data.</p><p class="research-keywords">Materials intelligence · Corrosion prediction · Explainable modeling</p><a href="#pub-corrosion">Selected work: PMS 2026 ↗</a></div></article>
+</div><h2 id="news"><span data-lang="zh" lang="zh-CN">最新动态</span><span data-lang="en" lang="en">News</span></h2>
+<ul class="news-list">
+<li class="atr-award-news"><strong>[2026-10]</strong> <a href="./assets/img/awards/atr2026-third-prize.png" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">团队获 ATR 2026 低空智能感知国际挑战赛三等奖。</span><span data-lang="en" lang="en">Our team won Third Prize in the ATR 2026 International Challenge on Low-altitude Intelligent Perception.</span></a></li>
+<li><strong>[2026-09]</strong> <span data-lang="zh" lang="zh-CN">《学习解决跨视图冲突，实现可靠的多视图分类》被 Pattern Recognition（PR，CCF-B，中科院一区 Top，JCR Q1，IF=7.6）录用。</span><span data-lang="en" lang="en">"Learning to Resolve Cross-View Conflict for Reliable Multi-View Classification" has been accepted by Pattern Recognition (PR, CCF-B, CAS Q1 Top journal, JCR Q1, IF=7.6).</span></li>
+<li><strong>[2026-05]</strong> <span data-lang="zh" lang="zh-CN">《结合计算、实验与人工智能辅助方法研究海洋环境中铝合金的多尺度腐蚀退化》被 Progress in Materials Science（PMS，中科院一区 Top，JCR Q1，IF=42.9）录用。</span><span data-lang="en" lang="en">"Multi-scale corrosion degradation of aluminum alloys in marine environment studied by computational, experimental, and artificial intelligence-assisted approaches" has been accepted by Progress in Materials Science (PMS, CAS Q1 Top journal, JCR Q1, IF=42.9).</span></li>
+<li><strong>[2026-05]</strong> <span data-lang="zh" lang="zh-CN">《基于可解释视觉—阻抗多模态零样本学习的有机涂层退化分级》被 Corrosion Science（CS，中科院一区 Top，JCR Q1，IF=10.3）录用。</span><span data-lang="en" lang="en">"Degradation grading of organic coatings via explainable vision–impedance multimodal zero-shot learning" has been accepted by Corrosion Science (CS, CAS Q1 Top journal, JCR Q1, IF=10.3).</span></li>
+<li><strong>[2026-04]</strong> <span data-lang="zh" lang="zh-CN">《可见光—热红外识别中的不完整跨模态类增量学习》被 Pattern Recognition（PR，CCF-B，中科院一区 Top，JCR Q1，IF=7.6）录用。</span><span data-lang="en" lang="en">"Incomplete cross-modality class-incremental learning in visible-thermal recognition" has been accepted by Pattern Recognition (PR, CCF-B, CAS Q1 Top journal, JCR Q1, IF=7.6).</span></li>
+<li><strong>[2026-03]</strong> <span data-lang="zh" lang="zh-CN">《Droc：面向高维视觉系统鲁棒感知的开放集半监督学习》被 IEEE 国际多媒体与博览会（ICME，CCF-B）录用。</span><span data-lang="en" lang="en">"Droc: open-set semi-supervised learning for robust perception in high-dimensional visual systems" has been accepted by International Conference on Multimedia and Expo (ICME, CCF-B).</span></li>
+<li><strong>[2025-09]</strong> <span data-lang="zh" lang="zh-CN">《图助图：多智能体图社会化学习》被神经信息处理系统大会（NeurIPS，CCF-A）录用。</span><span data-lang="en" lang="en">"Graphs help graphs: multi-agent graph socialized learning" has been accepted by conference on Neural Information Processing Systems (NeurIPS, CCF-A).</span></li>
+<li><strong>[2025-07]</strong> <span data-lang="zh" lang="zh-CN">《利用语义分割与时间预测分析海洋大气中划痕涂覆钢板的失效与腐蚀》被 Engineering Failure Analysis（EFA，中科院二区，JCR Q1，IF=5.7）录用。</span><span data-lang="en" lang="en">"Failure analysis and corrosion prediction of scratch-coated steel plate in marine atmosphere using semantic segmentation and temporal prediction" has been accepted by Engineering Failure Analysis (EFA, CAS Q2 journal, JCR Q1, IF=5.7).</span></li>
+<li><strong>[2025-06]</strong> <span data-lang="zh" lang="zh-CN">《可见光—热红外跨模态类增量学习》被 Expert Systems with Applications（ESWA，CCF-C，中科院一区 Top，JCR Q1，IF=7.55）录用。</span><span data-lang="en" lang="en">"Visible-thermal cross-modality class-incremental learning" has been accepted by Expert Systems With Applications (ESWA, CCF-C, CAS Q1 Top journal, JCR Q1, IF=7.55).</span></li>
+<li><strong>[2025-05]</strong> <span data-lang="zh" lang="zh-CN">《社会化共同进化：通过跨任务协作迈向更好的世界》被国际机器学习大会（ICML，CCF-A）录用。</span><span data-lang="en" lang="en">"Socialized coevolution: advancing a better world through cross-task collaboration" has been accepted by International Conference on Machine Learning (ICML, CCF-A).</span></li>
+<li><strong>[2024-12]</strong> <span data-lang="zh" lang="zh-CN">《工业场景中的零样本学习：全新大规模基准、挑战与基线》被 AAAI 人工智能大会（AAAI，CCF-A）录用。</span><span data-lang="en" lang="en">"Zero-shot learning in industrial scenarios: new large-scale benchmark, challenges and baseline" has been accepted by AAAI Conference on Artificial Intelligence (AAAI, CCF-A).</span></li>
+<li><strong>[2024-12]</strong> <span data-lang="zh" lang="zh-CN">团队获 2024 年昇腾 AI 创新大赛全国总决赛高校赛道铜奖。</span><span data-lang="en" lang="en">Our team won the Bronze Medal in the University Track of the 2024 National Finals of the Ascend AI Innovation Competition.</span></li>
+<li><strong>[2024-11]</strong> <span data-lang="zh" lang="zh-CN">获国家奖学金。</span><span data-lang="en" lang="en">I have been awarded the National Scholarship.</span></li>
+<li><strong>[2024-11]</strong> <span data-lang="zh" lang="zh-CN">团队获 2024 年昇腾 AI 创新大赛天津区域赛高校赛道金奖。</span><span data-lang="en" lang="en">Our team won the Gold Medal in the University Track of the 2024 Tianjin Regional Finals of the Ascend AI Innovation Competition.</span></li>
+<li><strong>[2024-05]</strong> <span data-lang="zh" lang="zh-CN">获天津大学智能与计算学部“杰出青年”称号。</span><span data-lang="en" lang="en">I have been recognized as the "Outstanding Youth" by the College of Intelligence and Computing at Tianjin University.</span></li>
+<li><strong>[2024-05]</strong> <span data-lang="zh" lang="zh-CN">《社会化学习：通过多智能体协作实现彼此提升》被国际机器学习大会（ICML，CCF-A）录用。</span><span data-lang="en" lang="en">"Socialized learning: making each other better through multi-agent collaboration" has been accepted by International Conference on Machine Learning (ICML, CCF-A).</span></li>
+<li><strong>[2024-03]</strong> <span data-lang="zh" lang="zh-CN">《面向不完整多模态聚类的集成异构图注意力网络》被 International Journal of Computer Vision（IJCV，CCF-A，中科院二区，JCR Q1，IF=11.6）录用。</span><span data-lang="en" lang="en">"Integrated heterogeneous graph attention network for incomplete multi-modal clustering" has been accepted by International Journal of Computer Vision (IJCV, CCF-A, CAS Q2, JCR Q1, IF=11.6).</span></li>
+<li><strong>[2024-02]</strong> <span data-lang="zh" lang="zh-CN">《多视图深度子空间聚类网络》被 IEEE Transactions on Cybernetics（TCYB，CCF-B，中科院一区 Top，JCR Q1，IF=9.4）录用。</span><span data-lang="en" lang="en">"Multi-view deep subspace clustering networks" has been accepted by IEEE Transactions on Cybernetics (TCYB, CCF-B, CAS Q1 Top journal, JCR Q1, IF=9.4).</span></li>
+<li><strong>[2023-06]</strong> <a class="cvpr-certificate" href="./assets/files/awards/certificate_TJU_MLDM.pdf" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">团队获 CVPR 2023 持续学习挑战赛亚军。</span><span data-lang="en" lang="en">Our team has won the runner up of CVPR 2023 Continual Learning Challenge.</span></a></li>
+<li><strong>[2022-02]</strong> <span data-lang="zh" lang="zh-CN">《面向不完整多视图学习的潜在异构图网络》被 IEEE Transactions on Multimedia（TMM，CCF-B，中科院一区 Top，JCR Q1，IF=8.4）录用。</span><span data-lang="en" lang="en">"Latent heterogeneous graph network for incomplete multi-view learning" has been accepted by IEEE Transactions on Multimedia (TMM, CCF-B, CAS Q1 Top journal, JCR Q1, IF=8.4).</span></li>
+</ul><h2 id="publications"><span data-lang="zh" lang="zh-CN">学术论文</span><span data-lang="en" lang="en">Publications</span></h2>
+<h3 id="selected-publications"><span data-lang="zh" lang="zh-CN">精选论文</span><span data-lang="en" lang="en">Selected Publications</span></h3><div class="publications selected-publications"><ol class="bibliography"><li class="selected-paper"><div class="pub-row">  <div class="col-sm-3 abbr">    <img src="./assets/img/SC_ICML.png" class="teaser img-fluid z-depth-1" loading="lazy" alt="Socialized coevolution: advancing a better world through cross-task collaboration" data-alt-zh="社会化共同进化：通过跨任务协作迈向更好的世界：论文框架图" data-alt-en="Socialized coevolution: advancing a better world through cross-task collaboration: research framework">    <abbr class="badge">ICML</abbr>  </div>  <div class="col-sm-9">    <div class="title"><a href="https://scholar.google.com/citations?hl=zh-CN&user=tScuhLkAAAAJ" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">社会化共同进化：通过跨任务协作迈向更好的世界</span><span data-lang="en" lang="en">Socialized coevolution: advancing a better world through cross-task collaboration</span></a></div>    <div class="author"><strong>Xinjie Yao</strong>, Yu Wang, Pengfei Zhu*, Wanyu Lin, Ruipu Zhao,  Zhoupeng Guo, Weihao Li, Qinghua Hu.</div>    <div class="periodical"><em><span data-lang="zh" lang="zh-CN">国际机器学习大会, 2025</span><span data-lang="en" lang="en">International Conference on Machine Learning, 2025</span></em></div>    <div class="links">      <a href="https://scholar.google.com/citations?hl=zh-CN&user=tScuhLkAAAAJ" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文</span><span data-lang="en" lang="en">Paper</span></a>      <a href="https://github.com/yxjdarren/SC" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">代码</span><span data-lang="en" lang="en">Code</span></a>                            </div>  </div></div></li><li class="selected-paper"><div class="pub-row">  <div class="col-sm-3 abbr">    <img src="./assets/img/SL_ICML.png" class="teaser img-fluid z-depth-1" loading="lazy" alt="Socialized learning: making each other better through multi-agent collaboration" data-alt-zh="社会化学习：通过多智能体协作实现彼此提升：论文框架图" data-alt-en="Socialized learning: making each other better through multi-agent collaboration: research framework">    <abbr class="badge">ICML</abbr>  </div>  <div class="col-sm-9">    <div class="title"><a href="https://openreview.net/pdf?id=aaeJpJw5Ur" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">社会化学习：通过多智能体协作实现彼此提升</span><span data-lang="en" lang="en">Socialized learning: making each other better through multi-agent collaboration</span></a></div>    <div class="author"><strong>Xinjie Yao#</strong>, Yu Wang#, Pengfei Zhu*, Wanyu Lin, Jialu Li, Weihao Li, Qinghua Hu.</div>    <div class="periodical"><em><span data-lang="zh" lang="zh-CN">国际机器学习大会, 2024</span><span data-lang="en" lang="en">International Conference on Machine Learning, 2024</span></em></div>    <div class="links">      <a href="https://openreview.net/pdf?id=aaeJpJw5Ur" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文</span><span data-lang="en" lang="en">Paper</span></a>      <a href="https://github.com/yxjdarren/SL" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">代码</span><span data-lang="en" lang="en">Code</span></a>                            </div>  </div></div></li><li class="selected-paper"><div class="pub-row">  <div class="col-sm-3 abbr">    <img src="./assets/img/IJCV_IHGAT.png" class="teaser img-fluid z-depth-1" loading="lazy" alt="Integrated heterogeneous graph attention network for incomplete multi-modal clustering" data-alt-zh="面向不完整多模态聚类的集成异构图注意力网络：论文框架图" data-alt-en="Integrated heterogeneous graph attention network for incomplete multi-modal clustering: research framework">    <abbr class="badge">IJCV</abbr>  </div>  <div class="col-sm-9">    <div class="title"><a href="https://link.springer.com/article/10.1007/s11263-024-02066-y" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">面向不完整多模态聚类的集成异构图注意力网络</span><span data-lang="en" lang="en">Integrated heterogeneous graph attention network for incomplete multi-modal clustering</span></a></div>    <div class="author">Yu Wang, <strong>Xinjie Yao</strong>, Pengfei Zhu*, Weihao Li, Meng Cao, and Qinghua Hu.</div>    <div class="periodical"><em><span data-lang="zh" lang="zh-CN">国际计算机视觉期刊, 2024</span><span data-lang="en" lang="en">International Journal of Computer Vision, 2024</span></em></div>    <div class="links">      <a href="https://link.springer.com/article/10.1007/s11263-024-02066-y" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文</span><span data-lang="en" lang="en">Paper</span></a>      <a href="https://github.com/yxjdarren/IHGAT" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">代码</span><span data-lang="en" lang="en">Code</span></a>                            </div>  </div></div></li><li class="selected-paper"><div class="pub-row">  <div class="col-sm-3 abbr">    <img src="./assets/img/PR_2026.png" class="teaser img-fluid z-depth-1" loading="lazy" alt="Incomplete cross-modality class-incremental learning in visible-thermal recognition" data-alt-zh="可见光—热红外识别中的不完整跨模态类增量学习：论文框架图" data-alt-en="Incomplete cross-modality class-incremental learning in visible-thermal recognition: research framework">    <abbr class="badge">PR</abbr>  </div>  <div class="col-sm-9">    <div class="title"><a href="https://www.sciencedirect.com/science/article/pii/S0031320326006461" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">可见光—热红外识别中的不完整跨模态类增量学习</span><span data-lang="en" lang="en">Incomplete cross-modality class-incremental learning in visible-thermal recognition</span></a></div>    <div class="author"><strong>Xinjie Yao</strong>, Yanxian Bi, Yu Wang*, Pengfei Zhu, Ruipu Zhao, Weihao Li, Wanyu Lin, Kai Li, Qinghua Hu.</div>    <div class="periodical"><em><span data-lang="zh" lang="zh-CN">模式识别, 2026</span><span data-lang="en" lang="en">Pattern Recognition, 2026</span></em></div>    <div class="links">      <a href="https://www.sciencedirect.com/science/article/pii/S0031320326006461" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文</span><span data-lang="en" lang="en">Paper</span></a>      <a href="https://www.sciencedirect.com/science/article/pii/S0031320326006461" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">代码</span><span data-lang="en" lang="en">Code</span></a>                            </div>  </div></div></li><li class="selected-paper"><div class="pub-row">  <div class="col-sm-3 abbr">    <img src="./assets/img/TCYB_MvDSCN.png" class="teaser img-fluid z-depth-1" loading="lazy" alt="Multi-view deep subspace clustering networks" data-alt-zh="多视图深度子空间聚类网络：论文框架图" data-alt-en="Multi-view deep subspace clustering networks: research framework">    <abbr class="badge">TCYB</abbr>  </div>  <div class="col-sm-9">    <div class="title"><a href="https://ieeexplore.ieee.org/abstract/document/10478097" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">多视图深度子空间聚类网络</span><span data-lang="en" lang="en">Multi-view deep subspace clustering networks</span></a></div>    <div class="author">Pengfei Zhu, <strong>Xinjie Yao</strong>, Yu Wang*, Binyuan Hui, Dawei Du, and Qinghua Hu.</div>    <div class="periodical"><em><span data-lang="zh" lang="zh-CN">IEEE 控制论汇刊, 2024</span><span data-lang="en" lang="en">IEEE Transactions on Cybernetics, 2024</span></em></div>    <div class="links">      <a href="https://ieeexplore.ieee.org/abstract/document/10478097" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文</span><span data-lang="en" lang="en">Paper</span></a>      <a href="https://github.com/yxjdarren/MvDSCN" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">代码</span><span data-lang="en" lang="en">Code</span></a>                            </div>  </div></div></li><li class="selected-paper"><div class="pub-row">  <div class="col-sm-3 abbr">    <img src="./assets/img/LHGN_TMM.png" class="teaser img-fluid z-depth-1" loading="lazy" alt="Latent heterogeneous graph network for incomplete multi-view learning" data-alt-zh="面向不完整多视图学习的潜在异构图网络：论文框架图" data-alt-en="Latent heterogeneous graph network for incomplete multi-view learning: research framework">    <abbr class="badge">TMM</abbr>  </div>  <div class="col-sm-9">    <div class="title"><a href="https://ieeexplore.ieee.org/document/9721669" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">面向不完整多视图学习的潜在异构图网络</span><span data-lang="en" lang="en">Latent heterogeneous graph network for incomplete multi-view learning</span></a></div>    <div class="author">Pengfei Zhu, <strong>Xinjie Yao</strong>, Yu Wang*, Meng Cao, Binyuan Hui, Shuai Zhao, and Qinghua Hu.</div>    <div class="periodical"><em><span data-lang="zh" lang="zh-CN">IEEE 多媒体汇刊, 2022</span><span data-lang="en" lang="en">IEEE Transactions on Multimedia, 2022</span></em></div>    <div class="links">      <a href="https://ieeexplore.ieee.org/document/9721669" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文</span><span data-lang="en" lang="en">Paper</span></a>      <a href="https://github.com/yxjdarren/LHGN_TMM_2022" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">代码</span><span data-lang="en" lang="en">Code</span></a>                            </div>  </div></div></li><li class="selected-paper"><div class="pub-row">  <div class="col-sm-3 abbr">    <img src="./assets/img/HFP_ESWA.png" class="teaser img-fluid z-depth-1" loading="lazy" alt="Visible-thermal cross-modality class-incremental learning" data-alt-zh="可见光—热红外跨模态类增量学习：论文框架图" data-alt-en="Visible-thermal cross-modality class-incremental learning: research framework">    <abbr class="badge">ESWA</abbr>  </div>  <div class="col-sm-9">    <div class="title"><a href="https://scholar.google.com/citations?hl=zh-CN&user=tScuhLkAAAAJ" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">可见光—热红外跨模态类增量学习</span><span data-lang="en" lang="en">Visible-thermal cross-modality class-incremental learning</span></a></div>    <div class="author"><strong>Xinjie Yao</strong>, Yingxue Wang, Yu Wang*, Pengfei Zhu*, Ruipu Zhao, Weihao Li, Shenglei Pei, Wanyu Lin.</div>    <div class="periodical"><em><span data-lang="zh" lang="zh-CN">专家系统及其应用, 2025</span><span data-lang="en" lang="en">Expert Systems with Applications, 2025</span></em></div>    <div class="links">      <a href="https://scholar.google.com/citations?hl=zh-CN&user=tScuhLkAAAAJ" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文</span><span data-lang="en" lang="en">Paper</span></a>      <a href="https://scholar.google.com/citations?hl=zh-CN&user=tScuhLkAAAAJ" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">代码</span><span data-lang="en" lang="en">Code</span></a>                            </div>  </div></div></li><li class="selected-paper"><div class="pub-row">  <div class="col-sm-3 abbr">    <img src="./assets/img/ICME2026.png" class="teaser img-fluid z-depth-1" loading="lazy" alt="Droc: open-set semi-supervised learning for robust perception in high-dimensional visual systems" data-alt-zh="Droc：面向高维视觉系统鲁棒感知的开放集半监督学习：论文框架图" data-alt-en="Droc: open-set semi-supervised learning for robust perception in high-dimensional visual systems: research framework">    <abbr class="badge">ICME</abbr>  </div>  <div class="col-sm-9">    <div class="title"><a href="https://scholar.google.com/citations?user=tScuhLkAAAAJ&hl=zh-CN&oi=ao" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">Droc：面向高维视觉系统鲁棒感知的开放集半监督学习</span><span data-lang="en" lang="en">Droc: open-set semi-supervised learning for robust perception in high-dimensional visual systems</span></a></div>    <div class="author">Jin Li, <strong>Xinjie Yao*</strong>, Yu Wang, Pengfei Zhu.</div>    <div class="periodical"><em><span data-lang="zh" lang="zh-CN">IEEE 国际多媒体与博览会, 2026</span><span data-lang="en" lang="en">International Conference on Multimedia and Expo, 2026</span></em></div>    <div class="links">      <a href="https://scholar.google.com/citations?user=tScuhLkAAAAJ&hl=zh-CN&oi=ao" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文</span><span data-lang="en" lang="en">Paper</span></a>      <a href="https://scholar.google.com/citations?user=tScuhLkAAAAJ&hl=zh-CN&oi=ao" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">代码</span><span data-lang="en" lang="en">Code</span></a>                            </div>  </div></div></li><li class="selected-paper"><div class="pub-row">  <div class="col-sm-3 abbr">    <img src="./assets/img/NeurIPS_2025.png" class="teaser img-fluid z-depth-1" loading="lazy" alt="Graphs help graphs: multi-agent graph socialized learning" data-alt-zh="图助图：多智能体图社会化学习：论文框架图" data-alt-en="Graphs help graphs: multi-agent graph socialized learning: research framework">    <abbr class="badge">NeurIPS</abbr>  </div>  <div class="col-sm-9">    <div class="title"><a href="https://scholar.google.com/citations?user=tScuhLkAAAAJ&hl=zh-CN&oi=ao" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">图助图：多智能体图社会化学习</span><span data-lang="en" lang="en">Graphs help graphs: multi-agent graph socialized learning</span></a></div>    <div class="author">Jialu Li, Yu Wang, Pengfei Zhu, Wanyu Lin, <strong>Xinjie Yao</strong>, Qinghua Hu.</div>    <div class="periodical"><em><span data-lang="zh" lang="zh-CN">神经信息处理系统大会, 2025</span><span data-lang="en" lang="en">Advances in Neural Information Processing Systems, 2025</span></em></div>    <div class="links">      <a href="https://scholar.google.com/citations?user=tScuhLkAAAAJ&hl=zh-CN&oi=ao" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文</span><span data-lang="en" lang="en">Paper</span></a>      <a href="https://scholar.google.com/citations?user=tScuhLkAAAAJ&hl=zh-CN&oi=ao" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">代码</span><span data-lang="en" lang="en">Code</span></a>                            </div>  </div></div></li><li class="selected-paper"><div class="pub-row">  <div class="col-sm-3 abbr">    <img src="./assets/img/AAAI2025.png" class="teaser img-fluid z-depth-1" loading="lazy" alt="Zero-shot learning in industrial scenarios: new large-scale benchmark, challenges and baseline" data-alt-zh="工业场景中的零样本学习：全新大规模基准、挑战与基线：论文框架图" data-alt-en="Zero-shot learning in industrial scenarios: new large-scale benchmark, challenges and baseline: research framework">    <abbr class="badge">AAAI</abbr>  </div>  <div class="col-sm-9">    <div class="title"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/33124" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">工业场景中的零样本学习：全新大规模基准、挑战与基线</span><span data-lang="en" lang="en">Zero-shot learning in industrial scenarios: new large-scale benchmark, challenges and baseline</span></a></div>    <div class="author">Zekai Zhang, Qinghui Chen, Maomao Xiong, Shijiao Ding, Zhanzhi Su, <strong>Xinjie Yao</strong>, Yiming Sun, Cong Bai, Jinglin Zhang.</div>    <div class="periodical"><em><span data-lang="zh" lang="zh-CN">AAAI 人工智能大会, 2025</span><span data-lang="en" lang="en">AAAI Conference on Artificial Intelligence, 2025</span></em></div>    <div class="links">      <a href="https://ojs.aaai.org/index.php/AAAI/article/view/33124" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文</span><span data-lang="en" lang="en">Paper</span></a>      <a href="https://ojs.aaai.org/index.php/AAAI/article/view/33124" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">代码</span><span data-lang="en" lang="en">Code</span></a>                            </div>  </div></div></li></ol></div><h3 id="all-publications"><span data-lang="zh" lang="zh-CN">按年份列出的论文 · GB/T 7714</span><span data-lang="en" lang="en">Publications by Year · GB/T 7714</span></h3>
+<div class="publication-list"><p class="section-note"><span data-lang="zh" lang="zh-CN">收录 News 中全部 14 篇论文，按正式出版年份倒序排列；已分配未来卷期的论文按卷期年份列出，尚未正式出版的论文按录用年份列出并标注状态。采用 GB/T 7714—2015 顺序编码制：超过三位作者列前三位后加 et al.；[J] 为期刊论文，[C] 为会议论文。中文译名仅供理解，规范引用保留原始题名。</span><span data-lang="en" lang="en">All 14 papers mentioned in News are listed below in descending order of formal publication year. Papers assigned to future volumes are grouped by the volume year; other accepted papers are grouped by acceptance year and marked accordingly. References follow GB/T 7714—2015: the first three authors are followed by et al.; [J] denotes journal articles and [C] conference papers. Chinese title translations are provided for reading; formal citations retain the original titles.</span></p><nav class="year-nav" aria-label="Publication years" data-aria-label-zh="论文年份" data-aria-label-en="Publication years"><a href="#publications-2027">2027</a><a href="#publications-2026">2026</a><a href="#publications-2025">2025</a><a href="#publications-2024">2024</a><a href="#publications-2023">2023</a></nav><h3 class="publication-year" id="publications-2027">2027</h3><ol class="reference-list" start="1"><li id="pub-conflict" data-number="1"><p class="translated-title" data-lang="zh" lang="zh-CN">学习解决跨视图冲突，实现可靠的多视图分类</p><p class="reference-text" lang="en">LIAO Y, HOU S, WANG H, et al. Learning to resolve cross-view conflict for reliable multi-view classification[J]. Pattern Recognition, 2027, 183: 114917. DOI: <a href="https://doi.org/10.1016/j.patcog.2026.114917" target="_blank" rel="noopener noreferrer">10.1016/j.patcog.2026.114917</a>.</p><div class="publication-links"><span class="venue-tag">PR</span><a href="https://doi.org/10.1016/j.patcog.2026.114917" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文 ↗</span><span data-lang="en" lang="en">Paper ↗</span></a><span class="publication-note"><span data-lang="zh" lang="zh-CN">2026 年录用；已分配 2027 年正式卷期。</span><span data-lang="en" lang="en">Accepted in 2026; assigned to the 2027 journal volume.</span></span></div></li></ol><h3 class="publication-year" id="publications-2026">2026</h3><ol class="reference-list" start="2"><li id="pub-corrosion" data-number="2"><p class="translated-title" data-lang="zh" lang="zh-CN">结合计算、实验与人工智能辅助方法研究海洋环境中铝合金的多尺度腐蚀退化</p><p class="reference-text" lang="en">JI Y, LIU Z, YAO X, et al. Multi-scale corrosion degradation of aluminum alloys in marine environment studied by computational, experimental, and artificial intelligence-assisted approaches[J]. Progress in Materials Science, 2026, 162: 101740. DOI: <a href="https://doi.org/10.1016/j.pmatsci.2026.101740" target="_blank" rel="noopener noreferrer">10.1016/j.pmatsci.2026.101740</a>.</p><div class="publication-links"><span class="venue-tag">PMS</span><a href="https://doi.org/10.1016/j.pmatsci.2026.101740" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文 ↗</span><span data-lang="en" lang="en">Paper ↗</span></a></div></li><li id="pub-coatings" data-number="3"><p class="translated-title" data-lang="zh" lang="zh-CN">基于可解释视觉—阻抗多模态零样本学习的有机涂层退化分级</p><p class="reference-text" lang="en">WU Y, WU S, LIU W, et al. Degradation grading of organic coatings via explainable vision–impedance multimodal zero-shot learning[J]. Corrosion Science, 2026, 269: 113980. DOI: <a href="https://doi.org/10.1016/j.corsci.2026.113980" target="_blank" rel="noopener noreferrer">10.1016/j.corsci.2026.113980</a>.</p><div class="publication-links"><span class="venue-tag">CS</span><a href="https://doi.org/10.1016/j.corsci.2026.113980" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文 ↗</span><span data-lang="en" lang="en">Paper ↗</span></a></div></li><li id="pub-incomplete" data-number="4"><p class="translated-title" data-lang="zh" lang="zh-CN">可见光—热红外识别中的不完整跨模态类增量学习</p><p class="reference-text" lang="en">YAO X, BI Y, WANG Y, et al. Incomplete cross-modality class-incremental learning in visible-thermal recognition[J]. Pattern Recognition, 2026, 179: 113681. DOI: <a href="https://doi.org/10.1016/j.patcog.2026.113681" target="_blank" rel="noopener noreferrer">10.1016/j.patcog.2026.113681</a>.</p><div class="publication-links"><span class="venue-tag">PR</span><a href="https://doi.org/10.1016/j.patcog.2026.113681" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文 ↗</span><span data-lang="en" lang="en">Paper ↗</span></a></div></li><li id="pub-droc" data-number="5"><p class="translated-title" data-lang="zh" lang="zh-CN">Droc：面向高维视觉系统鲁棒感知的开放集半监督学习</p><p class="reference-text" lang="en">LI J, YAO X, WANG Y, et al. Droc: open-set semi-supervised learning for robust perception in high-dimensional visual systems[C]//Proceedings of the IEEE International Conference on Multimedia and Expo. [S.l.]: IEEE, 2026.</p><div class="publication-links"><span class="venue-tag">ICME</span><span class="publication-note"><span data-lang="zh" lang="zh-CN">已录用；完整出版信息待更新。</span><span data-lang="en" lang="en">Accepted; full publication details will be updated when available.</span></span></div></li></ol><h3 class="publication-year" id="publications-2025">2025</h3><ol class="reference-list" start="6"><li id="pub-graphs" data-number="6"><p class="translated-title" data-lang="zh" lang="zh-CN">图助图：多智能体图社会化学习</p><p class="reference-text" lang="en">LI J, WANG Y, ZHU P, et al. Graphs help graphs: multi-agent graph socialized learning[C]//Advances in Neural Information Processing Systems 38. [S.l.]: Neural Information Processing Systems Foundation, 2025: 66079-66106. DOI: <a href="https://doi.org/10.52202/085713-1985" target="_blank" rel="noopener noreferrer">10.52202/085713-1985</a>.</p><div class="publication-links"><span class="venue-tag">NeurIPS</span><a href="https://doi.org/10.52202/085713-1985" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文 ↗</span><span data-lang="en" lang="en">Paper ↗</span></a></div></li><li id="pub-failure" data-number="7"><p class="translated-title" data-lang="zh" lang="zh-CN">基于语义分割与时间预测的海洋大气中划痕涂层/钢体系失效分析与腐蚀预测</p><p class="reference-text" lang="en">BAO Y, XIE G, PU P, et al. Failure analysis and corrosion prediction of scratched coating/steel system in marine atmosphere using semantic segmentation and temporal prediction[J]. Engineering Failure Analysis, 2025, 181: 109912. DOI: <a href="https://doi.org/10.1016/j.engfailanal.2025.109912" target="_blank" rel="noopener noreferrer">10.1016/j.engfailanal.2025.109912</a>.</p><div class="publication-links"><span class="venue-tag">EFA</span><a href="https://doi.org/10.1016/j.engfailanal.2025.109912" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文 ↗</span><span data-lang="en" lang="en">Paper ↗</span></a></div></li><li id="pub-visible-thermal" data-number="8"><p class="translated-title" data-lang="zh" lang="zh-CN">可见光—热红外跨模态类增量学习</p><p class="reference-text" lang="en">YAO X, WANG Y, WANG Y, et al. Visible-thermal cross-modality class-incremental learning[J]. Expert Systems with Applications, 2025, 294: 128533. DOI: <a href="https://doi.org/10.1016/j.eswa.2025.128533" target="_blank" rel="noopener noreferrer">10.1016/j.eswa.2025.128533</a>.</p><div class="publication-links"><span class="venue-tag">ESWA</span><a href="https://doi.org/10.1016/j.eswa.2025.128533" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文 ↗</span><span data-lang="en" lang="en">Paper ↗</span></a></div></li><li id="pub-coevolution" data-number="9"><p class="translated-title" data-lang="zh" lang="zh-CN">社会化共同进化：通过跨任务协作迈向更好的世界</p><p class="reference-text" lang="en">YAO X, WANG Y, ZHU P, et al. Socialized coevolution: advancing a better world through cross-task collaboration[C]//Proceedings of the 42nd International Conference on Machine Learning: Vol. 267. [S.l.]: PMLR, 2025: 71780-71797.</p><div class="publication-links"><span class="venue-tag">ICML</span><a href="https://proceedings.mlr.press/v267/yao25e.html" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文 ↗</span><span data-lang="en" lang="en">Paper ↗</span></a><a href="https://github.com/yxjdarren/SC" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">代码 ↗</span><span data-lang="en" lang="en">Code ↗</span></a></div></li><li id="pub-industrial" data-number="10"><p class="translated-title" data-lang="zh" lang="zh-CN">工业场景中的零样本学习：全新大规模基准、挑战与基线</p><p class="reference-text" lang="en">ZHANG Z, CHEN Q, XIONG M, et al. Zero-shot learning in industrial scenarios: new large-scale benchmark, challenges and baseline[C]//Proceedings of the AAAI Conference on Artificial Intelligence: Vol. 39, No. 10. [S.l.]: AAAI Press, 2025: 10357-10366. DOI: <a href="https://doi.org/10.1609/aaai.v39i10.33124" target="_blank" rel="noopener noreferrer">10.1609/aaai.v39i10.33124</a>.</p><div class="publication-links"><span class="venue-tag">AAAI</span><a href="https://ojs.aaai.org/index.php/AAAI/article/view/33124" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文 ↗</span><span data-lang="en" lang="en">Paper ↗</span></a><span class="publication-note"><span data-lang="zh" lang="zh-CN">2024 年录用；2025 年正式发表。</span><span data-lang="en" lang="en">Accepted in 2024; formally published in 2025.</span></span></div></li></ol><h3 class="publication-year" id="publications-2024">2024</h3><ol class="reference-list" start="11"><li id="pub-socialized" data-number="11"><p class="translated-title" data-lang="zh" lang="zh-CN">社会化学习：通过多智能体协作实现彼此提升</p><p class="reference-text" lang="en">YAO X, WANG Y, ZHU P, et al. Socialized learning: making each other better through multi-agent collaboration[C]//Proceedings of the 41st International Conference on Machine Learning: Vol. 235. [S.l.]: PMLR, 2024: 56927-56945.</p><div class="publication-links"><span class="venue-tag">ICML</span><a href="https://proceedings.mlr.press/v235/yao24d.html" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文 ↗</span><span data-lang="en" lang="en">Paper ↗</span></a><a href="https://github.com/yxjdarren/SL" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">代码 ↗</span><span data-lang="en" lang="en">Code ↗</span></a></div></li><li id="pub-ihgat" data-number="12"><p class="translated-title" data-lang="zh" lang="zh-CN">面向不完整多模态聚类的集成异构图注意力网络</p><p class="reference-text" lang="en">WANG Y, YAO X, ZHU P, et al. Integrated heterogeneous graph attention network for incomplete multi-modal clustering[J]. International Journal of Computer Vision, 2024, 132(9): 3847-3866. DOI: <a href="https://doi.org/10.1007/s11263-024-02066-y" target="_blank" rel="noopener noreferrer">10.1007/s11263-024-02066-y</a>.</p><div class="publication-links"><span class="venue-tag">IJCV</span><a href="https://doi.org/10.1007/s11263-024-02066-y" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文 ↗</span><span data-lang="en" lang="en">Paper ↗</span></a><a href="https://github.com/yxjdarren/IHGAT" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">代码 ↗</span><span data-lang="en" lang="en">Code ↗</span></a></div></li><li id="pub-mvdscn" data-number="13"><p class="translated-title" data-lang="zh" lang="zh-CN">多视图深度子空间聚类网络</p><p class="reference-text" lang="en">ZHU P, YAO X, WANG Y, et al. Multiview deep subspace clustering networks[J]. IEEE Transactions on Cybernetics, 2024, 54(7): 4280-4293. DOI: <a href="https://doi.org/10.1109/TCYB.2024.3372309" target="_blank" rel="noopener noreferrer">10.1109/TCYB.2024.3372309</a>.</p><div class="publication-links"><span class="venue-tag">TCYB</span><a href="https://doi.org/10.1109/TCYB.2024.3372309" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文 ↗</span><span data-lang="en" lang="en">Paper ↗</span></a><a href="https://github.com/yxjdarren/MvDSCN" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">代码 ↗</span><span data-lang="en" lang="en">Code ↗</span></a></div></li></ol><h3 class="publication-year" id="publications-2023">2023</h3><ol class="reference-list" start="14"><li id="pub-lhgn" data-number="14"><p class="translated-title" data-lang="zh" lang="zh-CN">面向不完整多视图学习的潜在异构图网络</p><p class="reference-text" lang="en">ZHU P, YAO X, WANG Y, et al. Latent heterogeneous graph network for incomplete multi-view learning[J]. IEEE Transactions on Multimedia, 2023, 25: 3033-3045. DOI: <a href="https://doi.org/10.1109/TMM.2022.3154592" target="_blank" rel="noopener noreferrer">10.1109/TMM.2022.3154592</a>.</p><div class="publication-links"><span class="venue-tag">TMM</span><a href="https://doi.org/10.1109/TMM.2022.3154592" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">论文 ↗</span><span data-lang="en" lang="en">Paper ↗</span></a><a href="https://github.com/yxjdarren/LHGN_TMM_2022" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">代码 ↗</span><span data-lang="en" lang="en">Code ↗</span></a><span class="publication-note"><span data-lang="zh" lang="zh-CN">2022 年录用并在线发表；2023 年正式卷期。</span><span data-lang="en" lang="en">Accepted and published online in 2022; assigned to the 2023 journal volume.</span></span></div></li></ol></div><h2 id="patent"><span data-lang="zh" lang="zh-CN">授权专利</span><span data-lang="en" lang="en">Patent</span></h2>
+<p class="section-note"><span data-lang="zh" lang="zh-CN">以下为中国授权发明专利，按 GB/T 7714 的专利文献格式列示；点击题名或“专利证书”可查看原始 PDF。</span><span data-lang="en" lang="en">The following granted Chinese invention patents are listed in GB/T 7714 patent-reference format. Select a title or certificate link to open the original PDF.</span><br><span data-lang="zh" lang="zh-CN">专利权人：天津大学。英文题名为译文，中文证书记载为准。</span><span data-lang="en" lang="en">Patent holder: Tianjin University. English titles are translations; the original Chinese certificates are authoritative.</span></p>
+<ol class="patent-list">
+<li id="patent-CN119206552B"><p class="patent-citation"><span data-lang="zh" lang="zh-CN">姚鑫杰，王煜，朱鹏飞，等. <a href="./assets/files/patents/CN119206552B.pdf" target="_blank" rel="noopener noreferrer">基于缺失跨模态数据类增量学习的无人机巡检方法及装置：CN119206552B</a>[P]. 2026-05-08.</span><span data-lang="en" lang="en">YAO X, WANG Y, ZHU P, et al. <a href="./assets/files/patents/CN119206552B.pdf" target="_blank" rel="noopener noreferrer">UAV inspection method and apparatus based on class-incremental learning with incomplete cross-modal data: CN119206552B</a>[P]. 2026-05-08.</span></p><div class="publication-links"><span><span data-lang="zh" lang="zh-CN">专利号：</span><span data-lang="en" lang="en">Patent No.: </span>ZL 2024 1 1338769.4</span><a class="patent-pdf" href="./assets/files/patents/CN119206552B.pdf" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">专利证书（PDF）↗</span><span data-lang="en" lang="en">Patent certificate (PDF) ↗</span></a></div></li>
+<li id="patent-CN119131471B"><p class="patent-citation"><span data-lang="zh" lang="zh-CN">姚鑫杰，王煜，朱鹏飞，等. <a href="./assets/files/patents/CN119131471B.pdf" target="_blank" rel="noopener noreferrer">基于跨模态数据类增量学习的无人机巡检方法及系统：CN119131471B</a>[P]. 2026-05-08.</span><span data-lang="en" lang="en">YAO X, WANG Y, ZHU P, et al. <a href="./assets/files/patents/CN119131471B.pdf" target="_blank" rel="noopener noreferrer">UAV inspection method and system based on class-incremental learning with cross-modal data: CN119131471B</a>[P]. 2026-05-08.</span></p><div class="publication-links"><span><span data-lang="zh" lang="zh-CN">专利号：</span><span data-lang="en" lang="en">Patent No.: </span>ZL 2024 1 1156650.5</span><a class="patent-pdf" href="./assets/files/patents/CN119131471B.pdf" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">专利证书（PDF）↗</span><span data-lang="en" lang="en">Patent certificate (PDF) ↗</span></a></div></li>
+<li id="patent-CN114565783B"><p class="patent-citation"><span data-lang="zh" lang="zh-CN">朱鹏飞，姚鑫杰，曹萌，等. <a href="./assets/files/patents/CN114565783B.pdf" target="_blank" rel="noopener noreferrer">一种基于集成异构图注意力网络的缺失多视图聚类方法：CN114565783B</a>[P]. 2025-03-18.</span><span data-lang="en" lang="en">ZHU P, YAO X, CAO M, et al. <a href="./assets/files/patents/CN114565783B.pdf" target="_blank" rel="noopener noreferrer">Incomplete multi-view clustering method based on an integrated heterogeneous graph attention network: CN114565783B</a>[P]. 2025-03-18.</span></p><div class="publication-links"><span><span data-lang="zh" lang="zh-CN">专利号：</span><span data-lang="en" lang="en">Patent No.: </span>ZL 2022 1 0209256.8</span><a class="patent-pdf" href="./assets/files/patents/CN114565783B.pdf" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">专利证书（PDF）↗</span><span data-lang="en" lang="en">Patent certificate (PDF) ↗</span></a></div></li>
+</ol><h2 id="projects"><span data-lang="zh" lang="zh-CN">科研项目</span><span data-lang="en" lang="en">Research Projects</span></h2>
+<p class="section-note"><span data-lang="zh" lang="zh-CN">主持或参与以下科研项目；经费为项目总经费。</span><span data-lang="en" lang="en">Selected projects led or participated in; funding denotes total project funding.</span></p>
+<div class="table-scroll"><table class="project-table"><thead><tr><th><span data-lang="zh" lang="zh-CN">项目</span><span data-lang="en" lang="en">Project</span></th><th><span data-lang="zh" lang="zh-CN">期限</span><span data-lang="en" lang="en">Period</span></th><th><span data-lang="zh" lang="zh-CN">经费</span><span data-lang="en" lang="en">Funding</span></th><th><span data-lang="zh" lang="zh-CN">状态</span><span data-lang="en" lang="en">Status</span></th><th><span data-lang="zh" lang="zh-CN">角色</span><span data-lang="en" lang="en">Role</span></th></tr></thead><tbody>
+<tr><td><span data-lang="zh" lang="zh-CN">国家自然科学基金青年科学基金项目（C类）</span><span data-lang="en" lang="en">NSFC Young Scientists Fund (Category C)</span></td><td>2027/01–2029/12</td><td>30 万元 / CNY 300,000</td><td><span data-lang="zh" lang="zh-CN">在研</span><span data-lang="en" lang="en">Ongoing</span></td><td><span data-lang="zh" lang="zh-CN">主持</span><span data-lang="en" lang="en">Principal investigator</span></td></tr>
+<tr><td><span data-lang="zh" lang="zh-CN">国家自然科学基金重点项目</span><span data-lang="en" lang="en">NSFC Key Program</span></td><td>2025/01–2029/12</td><td>227 万元 / CNY 2,270,000</td><td><span data-lang="zh" lang="zh-CN">在研</span><span data-lang="en" lang="en">Ongoing</span></td><td><span data-lang="zh" lang="zh-CN">参与</span><span data-lang="en" lang="en">Participant</span></td></tr>
+<tr><td><span data-lang="zh" lang="zh-CN">天津市杰出青年项目</span><span data-lang="en" lang="en">Tianjin Outstanding Youth Program</span></td><td>2023/10–2027/09</td><td>100 万元 / CNY 1,000,000</td><td><span data-lang="zh" lang="zh-CN">在研</span><span data-lang="en" lang="en">Ongoing</span></td><td><span data-lang="zh" lang="zh-CN">参与</span><span data-lang="en" lang="en">Participant</span></td></tr>
+<tr><td><span data-lang="zh" lang="zh-CN">科技创新2030—“新一代人工智能”重大项目</span><span data-lang="en" lang="en">Science and Technology Innovation 2030: New Generation Artificial Intelligence Major Project</span></td><td>2023/03–2026/02</td><td>500 万元 / CNY 5,000,000</td><td><span data-lang="zh" lang="zh-CN">已结题</span><span data-lang="en" lang="en">Completed</span></td><td><span data-lang="zh" lang="zh-CN">参与</span><span data-lang="en" lang="en">Participant</span></td></tr>
+<tr><td><span data-lang="zh" lang="zh-CN">国家自然科学基金委员会优秀青年基金项目</span><span data-lang="en" lang="en">NSFC Excellent Young Scientists Fund</span></td><td>2023/01–2025/12</td><td>200 万元 / CNY 2,000,000</td><td><span data-lang="zh" lang="zh-CN">已结题</span><span data-lang="en" lang="en">Completed</span></td><td><span data-lang="zh" lang="zh-CN">参与</span><span data-lang="en" lang="en">Participant</span></td></tr>
+<tr><td><span data-lang="zh" lang="zh-CN">科技部国家重点研发计划子课题</span><span data-lang="en" lang="en">Subproject of the National Key R&amp;D Program of China</span></td><td>2019/12–2022/11</td><td>103 万元 / CNY 1,030,000</td><td><span data-lang="zh" lang="zh-CN">已结题</span><span data-lang="en" lang="en">Completed</span></td><td><span data-lang="zh" lang="zh-CN">参与</span><span data-lang="en" lang="en">Participant</span></td></tr>
+<tr><td><span data-lang="zh" lang="zh-CN">国家自然科学基金委员会面上项目</span><span data-lang="en" lang="en">NSFC General Program</span></td><td>2019/01–2022/12</td><td>62 万元 / CNY 620,000</td><td><span data-lang="zh" lang="zh-CN">已结题</span><span data-lang="en" lang="en">Completed</span></td><td><span data-lang="zh" lang="zh-CN">参与</span><span data-lang="en" lang="en">Participant</span></td></tr>
+<tr><td><span data-lang="zh" lang="zh-CN">国家自然科学基金委员会重点项目</span><span data-lang="en" lang="en">NSFC Key Program</span></td><td>2018/01–2022/12</td><td>285 万元 / CNY 2,850,000</td><td><span data-lang="zh" lang="zh-CN">已结题</span><span data-lang="en" lang="en">Completed</span></td><td><span data-lang="zh" lang="zh-CN">参与</span><span data-lang="en" lang="en">Participant</span></td></tr>
+<tr><td><span data-lang="zh" lang="zh-CN">重庆长安汽车软件科技有限公司企业合作项目</span><span data-lang="en" lang="en">Industry collaboration with Chongqing Changan Automotive Software Technology Co., Ltd.</span></td><td>2021/12–2022/11</td><td>58 万元 / CNY 580,000</td><td><span data-lang="zh" lang="zh-CN">已结题</span><span data-lang="en" lang="en">Completed</span></td><td><span data-lang="zh" lang="zh-CN">参与</span><span data-lang="en" lang="en">Participant</span></td></tr>
+</tbody></table></div><h2 id="students"><span data-lang="zh" lang="zh-CN">团队学生</span><span data-lang="en" lang="en">Students</span></h2>
+<ul class="student-list" data-lang="zh" lang="zh-CN">
+  <li><span class="student-cohort">2026级 · 硕士研究生</span><a href="https://alesjfchen.github.io/" target="_blank" rel="noopener noreferrer">陈俊帆 <span aria-hidden="true">↗</span></a></li>
+  <li><span class="student-cohort">2026级 · 硕士研究生</span><a href="https://751387665.github.io/" target="_blank" rel="noopener noreferrer">王翰之 <span aria-hidden="true">↗</span></a></li>
+  <li><span class="student-cohort">2026级 · 硕士研究生</span><a href="https://zhourunnan7799.github.io/" target="_blank" rel="noopener noreferrer">周润楠 <span aria-hidden="true">↗</span></a></li>
+</ul>
+<ul class="student-list" data-lang="en" lang="en">
+  <li><span class="student-cohort">2026 intake · M.Sc.</span><a href="https://alesjfchen.github.io/" target="_blank" rel="noopener noreferrer">Junfan Chen <span aria-hidden="true">↗</span></a></li>
+  <li><span class="student-cohort">2026 intake · M.Sc.</span><a href="https://751387665.github.io/" target="_blank" rel="noopener noreferrer">Hanzhi Wang <span aria-hidden="true">↗</span></a></li>
+  <li><span class="student-cohort">2026 intake · M.Sc.</span><a href="https://zhourunnan7799.github.io/" target="_blank" rel="noopener noreferrer">Runnan Zhou <span aria-hidden="true">↗</span></a></li>
+</ul><h2 id="potential-students"><span data-lang="zh" lang="zh-CN">致有意报考的同学</span><span data-lang="en" lang="en">To Potential Students</span></h2>
+<div class="prospective-content" data-lang="zh" lang="zh-CN">
+<p class="student-intro">欢迎有志于人工智能研究的同学报考<strong>昆明理工大学信息工程与自动化学院</strong>。我们期待以共同的问题意识为起点，在严谨求证与开放协作中，成长为能够独立思考、创造新知的研究者。</p>
+<ol class="application-guide">
+<li><strong>以兴趣为起点。</strong>联系前请阅读本主页的研究方向与代表论文，并查阅<a href="https://www.kmust.edu.cn/" target="_blank" rel="noopener noreferrer">学校</a>及<a href="https://xzy.kmust.edu.cn/" target="_blank" rel="noopener noreferrer">学院主页</a>，确认研究契合，说明您关注的问题与已有探索。</li>
+<li><strong>以指导支持成长。</strong>团队提供舒适、专注的科研环境与一对一指导，贯通问题凝练、方法创新、实验验证和学术表达，并乐于资助学生参与国内外学术交流。</li>
+<li><strong>以材料呈现积累。</strong>请将 PDF 简历发送至 <a href="mailto:yaoxinjie@kust.edu.cn">yaoxinjie@kust.edu.cn</a>，简述研究兴趣，可附成绩单、代表成果或代码。邮件标题：<span class="mail-subject">姓名-目前在读学校-硕士申请（或博士申请）</span>。</li>
+<li><strong>以基础支撑探索。</strong>重视编程、数学与英语，尤其是论文阅读和学术写作；更珍视学术诚信、独立思考、主动沟通与持续精进的韧性。</li>
+<li><strong>以交流检验契合。</strong>完整材料通常在 <strong>1–2 周</strong>内完成初评。方向契合且有名额时，安排线上或线下面谈，欢迎坦诚交流任何关切；另给予 <strong>3 天</strong>准备指定论文分享，重点阐明挑战、科学问题、目标、贡献、方法与关键公式，并提出自己的判断。</li>
+<li><strong>博士申请重在科研潜力。</strong>另设 <strong>5–7 天</strong>基础科研能力测试，考察英文阅读、报告写作、文献检索、数学理解与归纳，以及发现问题、形成研究思路的能力。</li>
+<li><strong>尽早沟通，审慎选择。</strong>建议博士申请者提前联系，为研究准备与双向了解留足时间。招生以当年学校及学院政策、导师资格和实际名额为准。</li>
 </ol>
+<blockquote class="growth-statement"><p>我们不承诺轻松，承诺的是认真指导、坦诚反馈与共同成长。科研的价值不在于承受辛苦，而在于穿越不确定性，形成独立判断，创造值得信赖的新知。愿与您以好奇启程，以严谨求证，以韧性致远。</p></blockquote>
 </div>
-
-<h2 id="services">Services</h2>
-
-<h4 style="margin:0 10px 0;">Conference Reviewers</h4>
-
-<ul style="margin:0 0 5px;">
-  <li><a href="http://cvpr2023.thecvf.com/"><autocolor>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2021-2023</autocolor></a></li>
-  <li><a href="http://iccv2021.thecvf.com/"><autocolor>IEEE/CVF International Conference on Computer Vision (ICCV) 2021</autocolor></a></li>
-  <li><a href="https://eccv2022.ecva.net/"><autocolor>European Conference on Computer Vision (ECCV) 2022</autocolor></a></li>
+<div class="prospective-content" data-lang="en" lang="en">
+<p class="student-intro">We welcome aspiring AI researchers to the <strong>Faculty of Information Engineering and Automation at Kunming University of Science and Technology</strong>. Through shared research questions, rigorous inquiry and open collaboration, we aim to help students become independent thinkers who contribute new knowledge.</p>
+<ol class="application-guide">
+<li><strong>Start with research interest.</strong> Read our research areas and representative papers, and consult the <a href="https://www.kmust.edu.cn/" target="_blank" rel="noopener noreferrer">university</a> and <a href="https://xzy.kmust.edu.cn/" target="_blank" rel="noopener noreferrer">faculty websites</a>. Explain the questions that motivate you and the work you have done to explore them.</li>
+<li><strong>Grow with support.</strong> We offer a comfortable, focused research environment and individual supervision from problem formulation and method development to experiments and academic communication. We are glad to support participation in academic exchanges in China and abroad.</li>
+<li><strong>Show your preparation.</strong> Send a PDF résumé to <a href="mailto:yaoxinjie@kust.edu.cn">yaoxinjie@kust.edu.cn</a> with a brief account of your research interests. Transcripts, representative work and code are welcome. Suggested subject: <span class="mail-subject">Name-Current University-Master's Application (or PhD Application)</span>.</li>
+<li><strong>Build strong foundations.</strong> We value programming, mathematics and English, particularly research reading and academic writing, alongside integrity, independent thought, proactive communication and the resilience to keep improving.</li>
+<li><strong>Assess fit through discussion.</strong> Initial review normally takes <strong>1–2 weeks</strong> after a complete application. Where interests align and places are available, we arrange an online or in-person interview and welcome candid questions. Applicants also receive <strong>three days</strong> to prepare an assigned paper presentation covering its challenges, research questions, goals, contributions, methods and key equations, together with their own assessment.</li>
+<li><strong>PhD applicants: demonstrate research potential.</strong> An additional <strong>5–7 day</strong> exercise assesses English reading, report writing, literature search, mathematical understanding and synthesis, and the ability to identify questions and develop research ideas.</li>
+<li><strong>Reach out early; choose thoughtfully.</strong> PhD applicants are encouraged to make contact early to allow time for preparation and mutual understanding. Admission remains subject to annual university and faculty policies, supervisor eligibility and available places.</li>
+</ol>
+<blockquote class="growth-statement"><p>We do not promise an easy path. We promise careful supervision, honest feedback and a commitment to grow together. Research is valuable because it turns uncertainty into independent judgment and trustworthy knowledge. Let curiosity guide the questions, rigor shape the evidence, and perseverance sustain the journey.</p></blockquote>
+</div><h2 id="software-copyrights"><span data-lang="zh" lang="zh-CN">软件著作权</span><span data-lang="en" lang="en">Software Copyrights</span></h2>
+<p class="section-note"><span data-lang="zh" lang="zh-CN">已授权软件著作权 10 项。</span><span data-lang="en" lang="en">Ten software copyrights have been registered.</span></p>
+<ol class="software-list">
+<li><span data-lang="zh" lang="zh-CN">致密油藏体积压裂下压力分析软件系统</span><span data-lang="en" lang="en">Pressure Analysis Software System for Volume Fracturing in Tight Oil Reservoirs</span><span class="registration">2019SR0822107</span></li>
+<li><span data-lang="zh" lang="zh-CN">致密油藏缝网条件下产能软件系统</span><span data-lang="en" lang="en">Productivity Software System for Fracture Networks in Tight Oil Reservoirs</span><span class="registration">2019SR0822123</span></li>
+<li><span data-lang="zh" lang="zh-CN">低渗油藏分段压裂水平井渗流场模拟软件系统</span><span data-lang="en" lang="en">Seepage-Field Simulation Software System for Multistage-Fractured Horizontal Wells in Low-Permeability Reservoirs</span><span class="registration">2019SR0822138</span></li>
+<li><span data-lang="zh" lang="zh-CN">低渗油藏分段压裂水平井参数优化软件系统</span><span data-lang="en" lang="en">Parameter Optimization Software System for Multistage-Fractured Horizontal Wells in Low-Permeability Reservoirs</span><span class="registration">2019SR0822132</span></li>
+<li><span data-lang="zh" lang="zh-CN">基于 .Net 的油气藏管理系统</span><span data-lang="en" lang="en">.NET-Based Oil and Gas Reservoir Management System</span><span class="registration">2019SR0537808</span></li>
+<li><span data-lang="zh" lang="zh-CN">基于 Android 的校园快递客户端</span><span data-lang="en" lang="en">Android-Based Campus Parcel Client</span><span class="registration">2019SR0751809</span></li>
+<li><span data-lang="zh" lang="zh-CN">基于 MATLAB 的浴缸温度监控系统</span><span data-lang="en" lang="en">MATLAB-Based Bathtub Temperature Monitoring System</span><span class="registration">2019SR0751805</span></li>
+<li><span data-lang="zh" lang="zh-CN">基于 Android 的新闻客户端</span><span data-lang="en" lang="en">Android-Based News Client</span><span class="registration">2019SR0547216</span></li>
+<li><span data-lang="zh" lang="zh-CN">基于 .Net 的远程监控管理系统</span><span data-lang="en" lang="en">.NET-Based Remote Monitoring and Management System</span><span class="registration">2019SR0370888</span></li>
+<li><span data-lang="zh" lang="zh-CN">基于科研文献数据库的信息挖掘系统</span><span data-lang="en" lang="en">Information Mining System Based on a Research Literature Database</span><span class="registration">2016SR177183</span></li>
+</ol><h2 id="honors"><span data-lang="zh" lang="zh-CN">荣誉奖励</span><span data-lang="en" lang="en">Honors</span></h2>
+<ul>
+<li><strong>[2026]</strong> <a href="./assets/img/awards/atr2026-third-prize.png" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">ATR 2026 低空智能感知国际挑战赛三等奖</span><span data-lang="en" lang="en">Third Prize, ATR 2026 International Challenge on Low-altitude Intelligent Perception</span></a></li>
+<li><strong>[2025]</strong> <span data-lang="zh" lang="zh-CN">大连理工大学“博采华章”学术论坛一等奖</span><span data-lang="en" lang="en">First Prize, “Bo Cai Hua Zhang” Academic Forum, Dalian University of Technology</span></li>
+<li><strong>[2025]</strong> <span data-lang="zh" lang="zh-CN">天津大学三好学生、国际交流先进个人</span><span data-lang="en" lang="en">Merit Student and Outstanding Participant in International Exchange, Tianjin University</span></li>
+<li><strong>[2025]</strong> <span data-lang="zh" lang="zh-CN">第 28 届中国大学生网球锦标赛（总决赛）团体第五名</span><span data-lang="en" lang="en">Fifth Place in the Team Event, 28th Chinese University Tennis Championship (National Finals)</span></li>
+<li><strong>[2024]</strong> <span data-lang="zh" lang="zh-CN">国家奖学金</span><span data-lang="en" lang="en">National Scholarship</span></li>
+<li><strong>[2024]</strong> <span data-lang="zh" lang="zh-CN">天津大学一等学业奖学金</span><span data-lang="en" lang="en">First-Class Academic Scholarship, Tianjin University</span></li>
+<li><strong>[2024]</strong> <span data-lang="zh" lang="zh-CN">天津大学学生科学奖提名奖</span><span data-lang="en" lang="en">Nomination Award, Tianjin University Student Science Award</span></li>
+<li><strong>[2024]</strong> <span data-lang="zh" lang="zh-CN">昇腾 AI 创新大赛全国总决赛高校赛道铜奖（第三名）</span><span data-lang="en" lang="en">The third place in the University Track of the 2024 National Finals of the Ascend AI Innovation Competition</span></li>
+<li><strong>[2024]</strong> <span data-lang="zh" lang="zh-CN">昇腾 AI 创新大赛天津区域赛高校赛道金奖（第一名）</span><span data-lang="en" lang="en">The first place in the University Track of the 2024 Tianjin Regional Finals of the Ascend AI Innovation Competition</span></li>
+<li><strong>[2024]</strong> <span data-lang="zh" lang="zh-CN">天津大学智能与计算学部“杰出青年”</span><span data-lang="en" lang="en">Outstanding Youth of the College of Intelligence and Computing at Tianjin University</span></li>
+<li><strong>[2024]</strong> <span data-lang="zh" lang="zh-CN">天津大学三好学生</span><span data-lang="en" lang="en">Merit Student, Tianjin University</span></li>
+<li><strong>[2024]</strong> <span data-lang="zh" lang="zh-CN">天津市业余网球联赛（团体赛）第二名</span><span data-lang="en" lang="en">Second Place, Tianjin Amateur Tennis League (Team Event)</span></li>
+<li><strong>[2024]</strong> <span data-lang="zh" lang="zh-CN">天津大学第四届“王正廷杯”网球男子单打第六名</span><span data-lang="en" lang="en">Sixth Place in Men's Singles, 4th Wang Zhengting Cup Tennis Tournament, Tianjin University</span></li>
+<li><strong>[2023]</strong> <a class="cvpr-certificate" href="./assets/files/awards/certificate_TJU_MLDM.pdf" target="_blank" rel="noopener noreferrer"><span data-lang="zh" lang="zh-CN">CVPR 2023 持续学习挑战赛亚军</span><span data-lang="en" lang="en">The second place in CVPR 2023 Continual Learning Challenge</span></a></li>
+<li><strong>[2023]</strong> <span data-lang="zh" lang="zh-CN">天津大学阳光体育先进个人</span><span data-lang="en" lang="en">Outstanding Individual in Sunshine Sports, Tianjin University</span></li>
+<li><strong>[2023]</strong> <span data-lang="zh" lang="zh-CN">天津大学国际交流先进个人</span><span data-lang="en" lang="en">Outstanding Participant in International Exchange, Tianjin University</span></li>
+<li><strong>[2023]</strong> <span data-lang="zh" lang="zh-CN">天津大学自强不息先进个人</span><span data-lang="en" lang="en">Outstanding Individual for Perseverance and Self-Improvement, Tianjin University</span></li>
+<li><strong>[2023]</strong> <span data-lang="zh" lang="zh-CN">中国大学生网球锦标赛分区赛天津大学男子团体第一名</span><span data-lang="en" lang="en">First Place in the Men's Team Event, Chinese University Tennis Championship Regional Tournament</span></li>
+<li><strong>[2023]</strong> <span data-lang="zh" lang="zh-CN">天津大学第三届“王正廷杯”网球男子单打第五名、男子双打第三名</span><span data-lang="en" lang="en">Fifth Place in Men's Singles and Third Place in Men's Doubles, 3rd Wang Zhengting Cup, Tianjin University</span></li>
+<li><strong>[2023]</strong> <span data-lang="zh" lang="zh-CN">天津大学优秀学生干部、二等学业奖学金</span><span data-lang="en" lang="en">Outstanding Student Leader and Second-Class Academic Scholarship, Tianjin University</span></li>
+<li><strong>[2022]</strong> <span data-lang="zh" lang="zh-CN">天津大学第二届“王正廷杯”网球男子双打第一名</span><span data-lang="en" lang="en">First Place in Men's Doubles, 2nd Wang Zhengting Cup Tennis Tournament, Tianjin University</span></li>
+<li><strong>[2022]</strong> <span data-lang="zh" lang="zh-CN">天津大学优秀学生干部、一等学业奖学金</span><span data-lang="en" lang="en">Outstanding Student Leader and First-Class Academic Scholarship, Tianjin University</span></li>
+<li><strong>[2022]</strong> <span data-lang="zh" lang="zh-CN">天津大学体育达人秀早鸟奖</span><span data-lang="en" lang="en">Early Bird Award, Tianjin University Sports Talent Show</span></li>
+<li><strong>[2022]</strong> <span data-lang="zh" lang="zh-CN">天津大学智能与计算学部“寝室有你”优秀奖</span><span data-lang="en" lang="en">Excellence Award, “A Better Dormitory with You,” College of Intelligence and Computing, Tianjin University</span></li>
+<li><strong>[2021]</strong> <span data-lang="zh" lang="zh-CN">国家奖学金、天津大学一等学业奖学金</span><span data-lang="en" lang="en">National Scholarship and First-Class Academic Scholarship, Tianjin University</span></li>
+<li><strong>[2021]</strong> <span data-lang="zh" lang="zh-CN">山东省普通高等学校优秀毕业生</span><span data-lang="en" lang="en">Outstanding Graduate of Higher Education Institutions in Shandong Province</span></li>
+<li><strong>[2020]</strong> <span data-lang="zh" lang="zh-CN">中国石油大学（华东）硕士研究生国家奖学金</span><span data-lang="en" lang="en">National Scholarship for Master's Students, China University of Petroleum (East China)</span></li>
+<li><strong>[2019]</strong> <span data-lang="zh" lang="zh-CN">中国石油大学（华东）优秀共青团员、二等学业奖学金</span><span data-lang="en" lang="en">Outstanding Communist Youth League Member and Second-Class Academic Scholarship, China University of Petroleum (East China)</span></li>
+<li><strong>[2018]</strong> <span data-lang="zh" lang="zh-CN">中国石油大学（华东）优秀研究生、三等学业奖学金</span><span data-lang="en" lang="en">Outstanding Graduate Student and Third-Class Academic Scholarship, China University of Petroleum (East China)</span></li>
+<li><strong>[2018]</strong> <span data-lang="zh" lang="zh-CN">Academic English Presentation Contest（AEPC）一等奖</span><span data-lang="en" lang="en">First Prize, Academic English Presentation Contest (AEPC)</span></li>
+<li><strong>[2018]</strong> <span data-lang="zh" lang="zh-CN">“西门子杯”中国智能制造挑战赛华北一赛区二等奖</span><span data-lang="en" lang="en">Second Prize, North China Division I, Siemens Cup China Intelligent Manufacturing Challenge</span></li>
+<li><strong>[2018]</strong> <span data-lang="zh" lang="zh-CN">中国石油大学（华东）第十七届网球公开赛 B 组第三名、网球年终总决赛第五名</span><span data-lang="en" lang="en">Third Place in Group B of the 17th Tennis Open and Fifth Place in the Tennis Year-End Finals, China University of Petroleum (East China)</span></li>
+<li><strong>[2016]</strong> <span data-lang="zh" lang="zh-CN">美国大学生数学建模竞赛（MCM）Meritorious Winner</span><span data-lang="en" lang="en">Meritorious Winner, Mathematical Contest in Modeling (MCM)</span></li>
+<li><strong>[2016]</strong> <span data-lang="zh" lang="zh-CN">华北电力大学创新创业先进个人、三好学生</span><span data-lang="en" lang="en">Outstanding Individual in Innovation and Entrepreneurship and Merit Student, North China Electric Power University</span></li>
+<li><strong>[2016]</strong> <span data-lang="zh" lang="zh-CN">华北电力大学科技创新能力优秀奖学金、社会工作优秀奖学金</span><span data-lang="en" lang="en">Scholarships for Excellence in Scientific Innovation and Social Service, North China Electric Power University</span></li>
+<li><strong>[2016]</strong> <span data-lang="zh" lang="zh-CN">华北电力大学球类运动会网球混合双打第三名</span><span data-lang="en" lang="en">Third Place in Tennis Mixed Doubles, Ball Games, North China Electric Power University</span></li>
+<li><strong>[2015]</strong> <span data-lang="zh" lang="zh-CN">华北电力大学优秀学生干部、三好学生、优秀团员、三等奖学金</span><span data-lang="en" lang="en">Outstanding Student Leader, Merit Student, Outstanding League Member and Third-Class Scholarship, North China Electric Power University</span></li>
+<li><strong>[2014]</strong> <span data-lang="zh" lang="zh-CN">华北电力大学社会工作优秀奖</span><span data-lang="en" lang="en">Excellence Award for Social Service, North China Electric Power University</span></li>
 </ul>
-
-<h4 style="margin:0 10px 0;">Journal Reviewers</h4>
-
-<ul style="margin:0 0 20px;">
-  <li><a href="https://www.computer.org/csdl/journal/tp"><autocolor>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</autocolor></a></li>
-  <li><a href="https://www.springer.com/journal/11263"><autocolor>International Journal of Computer Vision (IJCV)</autocolor></a></li>
+<h2 id="services"><span data-lang="zh" lang="zh-CN">学术服务</span><span data-lang="en" lang="en">Services</span></h2>
+<ul>
+<li><span data-lang="zh" lang="zh-CN">研讨会组织委员会成员：ICCV 2021、PRCV 2022、ICCV 2023、CCDM 2024</span><span data-lang="en" lang="en">Workshop organizing committee/member: ICCV 2021, PRCV 2022, ICCV 2023, CCDM 2024</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：国际机器学习大会（ICML）</span><span data-lang="en" lang="en">Reviewer of International Conference on Machine Learning (ICML)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：神经信息处理系统大会（NeurIPS）</span><span data-lang="en" lang="en">Reviewer of Neural Information Processing Systems (NeurIPS)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：国际学习表征会议（ICLR）</span><span data-lang="en" lang="en">Reviewer of International Conference on Learning Representations (ICLR)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：国际计算机视觉大会（ICCV）</span><span data-lang="en" lang="en">Reviewer of International Conference on Computer Vision (ICCV)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：国际人工智能与统计会议（AISTATS）</span><span data-lang="en" lang="en">Reviewer of International Conference on Artificial Intelligence and Statistics (AISTATS)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE 冬季计算机视觉应用会议（WACV）</span><span data-lang="en" lang="en">Reviewer of IEEE Winter Conference on Applications of Computer Vision (WACV)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE 模式分析与机器智能汇刊（TPAMI）</span><span data-lang="en" lang="en">Reviewer of IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE 图像处理汇刊（TIP）</span><span data-lang="en" lang="en">Reviewer of IEEE Transactions on Image Processing (TIP)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE 知识与数据工程汇刊（TKDE）</span><span data-lang="en" lang="en">Reviewer of IEEE Transactions on Knowledge and Data Engineering (TKDE)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE 神经网络与学习系统汇刊（TNNLS）</span><span data-lang="en" lang="en">Reviewer of IEEE Transactions on Neural Networks and Learning Systems (TNNLS)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE 多媒体汇刊（TMM）</span><span data-lang="en" lang="en">Reviewer of IEEE Transactions on Multimedia (TMM)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE 模糊系统汇刊（TFS）</span><span data-lang="en" lang="en">Reviewer of IEEE Transactions on Fuzzy Systems (TFS)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE 控制论汇刊（TCYB）</span><span data-lang="en" lang="en">Reviewer of IEEE Transactions on Cybernetics (TCYB)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE 系统、人与控制论：系统汇刊（TSMCA）</span><span data-lang="en" lang="en">Reviewer of IEEE Transactions on Systems Man Cybernetics-Systems (TSMCA)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE 视频技术电路与系统汇刊（TCSVT）</span><span data-lang="en" lang="en">Reviewer of IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE 地球科学与遥感汇刊（TGRS）</span><span data-lang="en" lang="en">Reviewer of IEEE Transactions on Geoscience and Remote Sensing (TGRS)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE 大数据汇刊（TBD）</span><span data-lang="en" lang="en">Reviewer of IEEE Transactions on Big Data (TBD)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE 服务计算汇刊（TSC）</span><span data-lang="en" lang="en">Reviewer of IEEE Transactions on Services Computing (TSC)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE 计算智能新兴主题汇刊（TETCI）</span><span data-lang="en" lang="en">Reviewer of IEEE Transactions on Emerging Topics in Computational Intelligence (TETCI)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：模式识别（PR）</span><span data-lang="en" lang="en">Reviewer of Pattern Recognition (PR)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：ACM 信息系统汇刊（TOIS）</span><span data-lang="en" lang="en">Reviewer of ACM Transactions on Information Systems (TOIS)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：ACM 智能系统与技术汇刊（TIST）</span><span data-lang="en" lang="en">Reviewer of ACM Transactions on Intelligent Systems and Technology (TIST)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：机器学习研究汇刊（TMLR）</span><span data-lang="en" lang="en">Reviewer of Transactions on Machine Learning Research (TMLR)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE 信号处理快报（SPL）</span><span data-lang="en" lang="en">Reviewer of IEEE Signal Processing Letters (SPL)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE 生物医学与健康信息学期刊（JBHI）</span><span data-lang="en" lang="en">Reviewer of IEEE Journal of Biomedical and Health Informatics (JBHI)</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IET 智能交通系统</span><span data-lang="en" lang="en">Reviewer of IET Intelligent Transport Systems</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：专家系统</span><span data-lang="en" lang="en">Reviewer of Expert Systems</span></li>
+<li><span data-lang="zh" lang="zh-CN">审稿人：IEEE Access</span><span data-lang="en" lang="en">Reviewer of IEEE Access</span></li>
 </ul>
-
+<h2 id="contact"><span data-lang="zh" lang="zh-CN">联系方式</span><span data-lang="en" lang="en">Correspondence</span></h2>
+<ul>
+<li><span data-lang="zh" lang="zh-CN">邮箱：</span><span data-lang="en" lang="en">Email: </span><a href="mailto:yaoxinjie@kust.edu.cn">yaoxinjie@kust.edu.cn</a></li>
+<li><span data-lang="zh" lang="zh-CN">地址：云南省昆明市呈贡区景明南路727号昆明理工大学，云南省人工智能重点实验室102室</span><span data-lang="en" lang="en">Address: Room 102, Yunnan Key Laboratory of Artificial Intelligence, Kunming University of Science and Technology, 727 Jingming South Road, Chenggong District, Kunming, Yunnan, China</span></li>
+</ul>
 
       <br>
 
-      
-      <p><small>Powered by Jekyll and <a href="https://github.com/yaoyao-liu/minimal-light" target="_blank" rel="noopener">Minimal Light</a> theme.</small></p>
-      
+
 
       </section>
       <footer>
-        
+
       </footer>
     </div>
-    <script src="/assets/js/scale.fix.js"></script>
-    
+
+    <script src="./assets/js/scale.fix.js"></script>
+    <script src="./assets/js/language-switcher.js"></script>
+
+    <script>
+      const topNav = document.getElementById('topNav');
+      const navToggle = document.getElementById('navToggle');
+      const navMenu = document.getElementById('navMenu');
+      const navLinks = document.querySelectorAll('.nav-menu a');
+
+      if (navToggle) {
+        navToggle.addEventListener('click', () => {
+          const isOpen = navMenu.classList.toggle('open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && navMenu.classList.contains('open')) {
+          navMenu.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+          navToggle.focus();
+        }
+      });
+
+      function updateNavShadow() {
+        if (window.scrollY > 10) {
+          topNav.classList.add('scrolled');
+        } else {
+          topNav.classList.remove('scrolled');
+        }
+      }
+
+      updateNavShadow();
+      window.addEventListener('scroll', updateNavShadow);
+
+      const sections = [
+        'about',
+        'research',
+        'news',
+        'publications',
+        'patent',
+        'projects',
+        'students',
+        'software-copyrights',
+        'potential-students',
+        'honors',
+        'services'
+      ]
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+      function setActiveNav() {
+        let currentId = '';
+        const offset = 120;
+
+        sections.forEach(section => {
+          const top = section.getBoundingClientRect().top + window.scrollY;
+          if (window.scrollY + offset >= top) {
+            currentId = section.id;
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          link.removeAttribute('aria-current');
+          const href = link.getAttribute('href');
+          if (href === '#' + currentId) {
+            link.classList.add('active');
+            link.setAttribute('aria-current', 'location');
+          }
+        });
+      }
+
+      setActiveNav();
+      window.addEventListener('scroll', setActiveNav);
+      window.addEventListener('resize', setActiveNav);
+      document.addEventListener('languagechange', setActiveNav);
+    </script>
+
+
     <script>
       (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
       (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
@@ -228,6 +578,6 @@
       ga('create', 'UA-111540567-4', 'auto');
       ga('send', 'pageview');
     </script>
-    
+
   </body>
 </html>
