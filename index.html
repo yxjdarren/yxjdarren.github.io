@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>姚鑫杰｜Academic Homepage</title>
+<style>html,body{margin:0;min-height:100%;background:#081b2c;color:#eef6ff;font-family:system-ui,sans-serif}#loading{display:grid;place-items:center;min-height:100vh;font-size:16px;letter-spacing:.08em}</style>
+<div id="loading">Loading academic homepage…</div>
+<script>
+(async function(){
+  try {
+    var urls=['page.part0.html','page.part1.html','page.part2.html'];
+    var parts=await Promise.all(urls.map(function(url){return fetch(url).then(function(r){if(!r.ok)throw new Error('page part unavailable');return r.text();});}));
+    document.open();
+    document.write(parts.join(''));
+    document.close();
+  } catch (error) {
+    document.getElementById('loading').textContent='页面加载失败，请刷新重试';
+    console.error(error);
+  }
+}());
+</script>
