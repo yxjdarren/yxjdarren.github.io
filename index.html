@@ -2,12 +2,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>姚鑫杰 · Xinjie Yao | 昆明理工大学</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=8d890895f8b2" sizes="16x16 32x32 48x48 64x64">
 <style>html,body{margin:0;min-height:100%;background:#081b2c;color:#eef6ff;font-family:system-ui,sans-serif}#loading{display:grid;place-items:center;min-height:100vh;font-size:16px;letter-spacing:.08em}</style>
 <div id="loading">Loading academic homepage…</div>
 <script>
 (async function(){
   try {
-    var urls=['page.part0.html', 'page.part1.html', 'page.part2.html'];
+    var urls=['page.part0.html?v=2eeecee6e867', 'page.part1.html?v=f9e8fd000a28', 'page.part2.html?v=49ee033f5533'];
     var parts=await Promise.all(urls.map(function(url){return fetch(url).then(function(r){if(!r.ok)throw new Error('page part unavailable');return r.text();});}));
     document.open();document.write(parts.join(''));document.close();
   } catch (error) {
