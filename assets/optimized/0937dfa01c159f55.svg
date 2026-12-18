@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="648" viewBox="0 0 300 162" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs>
+    <linearGradient id="surface" x2=".65" y2="1"><stop stop-color="#112d32"/><stop offset="1" stop-color="#26545a"/></linearGradient>
+    <linearGradient id="water" x2=".45" y2="1"><stop stop-color="#26545a"/><stop offset=".6" stop-color="#4c978f"/><stop offset="1" stop-color="#82cabb"/></linearGradient>
+    <radialGradient id="bead" cx=".33" cy=".21" r=".81"><stop stop-color="#26545a"/><stop offset=".5" stop-color="#82cabb"/><stop offset="1" stop-color="#d5eee7"/></radialGradient>
+    <radialGradient id="warm" cx=".35" cy=".28" r=".78"><stop stop-color="#e68450"/><stop offset=".9" stop-color="#ffad74"/></radialGradient>
+    </defs><path d="M34 135h234l-9-6m9 6-9 6" stroke="#82cabb" stroke-width="2.2"/>
+    <path d="M49 74Q58 31 112 42M143 51q13-40 67-29" stroke="#82cabb" stroke-dasharray="4 5" stroke-width="1.6"/>
+    <path d="m106 35 8 7-9 5m99-32 8 7-9 5" stroke="#82cabb" stroke-width="2.1"/><circle cx="52" cy="135" r="5.4" stroke="#112d32" stroke-width="2" fill="#ffad74"/><g transform="translate(52 94)" stroke-width="1.6">
+              <path d="M-35 0 0 16 35 0v11L0 27l-35-16Z" fill="#82cabb" stroke="#d5eee7"/>
+              <path d="M-35 0 0 16v10l-35-16Z" fill="#619c92"/>
+              <path d="M-35 0 0-16 35 0 0 16Z" stroke="#82cabb" fill="#112d32"/>
+              <path d="M-35 0 0-16 35 0 0 16Z" fill="#619c92" opacity=".29"/>
+              <ellipse rx="9" ry="4.7" fill="#82cabb"/>
+            </g><circle cx="145" cy="135" r="5.4" stroke="#112d32" stroke-width="2" fill="#ffad74"/><g transform="translate(145 94)" stroke-width="1.6">
+              <path d="M-35 0 0 16 35 0v11L0 27l-35-16Z" fill="#82cabb" stroke="#d5eee7"/>
+              <path d="M-35 0 0 16v10l-35-16Z" fill="#619c92"/>
+              <path d="M-35 0 0-16 35 0 0 16Z" stroke="#82cabb" fill="#112d32"/>
+              <path d="M-35 0 0-16 35 0 0 16Z" fill="#619c92" opacity=".29"/>
+              <ellipse rx="9" ry="4.7" fill="#82cabb"/>
+            </g><g transform="translate(145 70)" stroke-width="1.6">
+              <path d="M-35 0 0 16 35 0v11L0 27l-35-16Z" fill="#4c978f" stroke="#d5eee7"/>
+              <path d="M-35 0 0 16v10l-35-16Z" fill="#97c6ba"/>
+              <path d="M-35 0 0-16 35 0 0 16Z" stroke="#4c978f" fill="#112d32"/>
+              <path d="M-35 0 0-16 35 0 0 16Z" fill="#97c6ba" opacity=".29"/>
+              <path d="M-11 4 0-5 11 4Z" fill="#82cabb"/>
+            </g><circle cx="238" cy="135" r="5.4" stroke="#112d32" stroke-width="2" fill="#ffad74"/><g transform="translate(238 94)" stroke-width="1.6">
+              <path d="M-35 0 0 16 35 0v11L0 27l-35-16Z" fill="#82cabb" stroke="#d5eee7"/>
+              <path d="M-35 0 0 16v10l-35-16Z" fill="#619c92"/>
+              <path d="M-35 0 0-16 35 0 0 16Z" stroke="#82cabb" fill="#112d32"/>
+              <path d="M-35 0 0-16 35 0 0 16Z" fill="#619c92" opacity=".29"/>
+              <ellipse rx="9" ry="4.7" fill="#82cabb"/>
+            </g><g transform="translate(238 70)" stroke-width="1.6">
+              <path d="M-35 0 0 16 35 0v11L0 27l-35-16Z" fill="#4c978f" stroke="#d5eee7"/>
+              <path d="M-35 0 0 16v10l-35-16Z" fill="#97c6ba"/>
+              <path d="M-35 0 0-16 35 0 0 16Z" stroke="#4c978f" fill="#112d32"/>
+              <path d="M-35 0 0-16 35 0 0 16Z" fill="#97c6ba" opacity=".29"/>
+              <path d="M-11 4 0-5 11 4Z" fill="#82cabb"/>
+            </g><g transform="translate(238 46)" stroke-width="1.6">
+              <path d="M-35 0 0 16 35 0v11L0 27l-35-16Z" fill="#ffad74" stroke="#d5eee7"/>
+              <path d="M-35 0 0 16v10l-35-16Z" fill="#e59b66"/>
+              <path d="M-35 0 0-16 35 0 0 16Z" stroke="#ffad74" fill="#112d32"/>
+              <path d="M-35 0 0-16 35 0 0 16Z" fill="#e59b66" opacity=".29"/>
+              <path d="M-12 0 0-6 12 0 0 6Z" fill="#ffad74"/>
+            </g></svg>
